@@ -191,7 +191,7 @@
                         <button class="btn btn-success me-2" type="submit">Absen</button>
                     </form>
                 @else
-                    <form action="{{ route('attendance.online.store') }}" method="post">
+                    <form action="{{ route('attendance.offline.store') }}" method="post">
                         @csrf
                         @method('POST')
                         <button class="btn btn-success me-2" type="submit">Absen</button>
