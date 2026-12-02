@@ -89,6 +89,7 @@ class AttendanceController extends Controller
      */
     public function storeAttendance(): JsonResponse
     {
+        if (!auth()->user()->student) return ResponseHelper::error(null, "Data siswa tidak ditemukan");
         $time = now()->format('H:i:s');
         $attendanceData = [
             'attendance_type' => 'offline',
@@ -208,6 +209,7 @@ class AttendanceController extends Controller
         $max = $this->maxLate->get();
         $today = now()->format('l');
         $student = auth()->user()->student;
+        if (!$student) return ResponseHelper::error(null, "Data siswa tidak ditemukan");
         $time = now()->format('H:i:s');
         $attendanceRule = $this->attendanceRule->getByDay($today);
 
