@@ -568,7 +568,7 @@
 
                         <div class="mb-3">
                             <label class="form-label">Siswa <span class="text-danger">*</span></label>
-                            <select name="student_id" class="form-select @error('student_id', 'adminCreate') is-invalid @enderror" required>
+                            <select name="student_id" id="select-student" class="form-select @error('student_id', 'adminCreate') is-invalid @enderror" required>
                                 <option value="">-- Pilih Siswa --</option>
                                 @foreach ($students as $student)
                                     <option value="{{ $student->id }}" {{ old('student_id') == $student->id ? 'selected' : '' }}>
@@ -720,6 +720,13 @@
             var id = $(this).data('id');
             $('#form-delete').attr('action', '/administrator/permission/delete/' + id);
             $('#modal-delete').modal('show');
+        });
+
+        $('#select-student').select2({
+            placeholder: '-- Pilih Siswa --',
+            allowClear: true,
+            dropdownParent: $('#buatIzinModal'),
+            width: '100%',
         });
 
         @if (session('showAdminCreateModal') || $errors->adminCreate->any())
