@@ -159,6 +159,7 @@ Route::prefix('administrator')->name(RolesEnum::ADMIN->value)->middleware(['role
 
     Route::prefix('permission')->name('.permission.')->group(function () {
         Route::get('/', [PermissionController::class, 'index']);
+        Route::post('admin-store', [PermissionController::class, 'adminStore'])->name('admin.store');
         Route::put('update/{permission}', [PermissionController::class, 'updateApproval'])->name('approval.izin');
         Route::put('update/reject/{permission}', [PermissionController::class, 'updateApprovalReject'])->name('approval.reject');
         Route::delete('delete/{permission}', [PermissionController::class, 'destroy'])->name('permission.delete');
