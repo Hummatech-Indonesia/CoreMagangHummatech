@@ -6,9 +6,11 @@ use App\Contracts\Interfaces\AttendanceInterface;
 use App\Contracts\Interfaces\PermissionInterface;
 use App\Contracts\Interfaces\StudentInterface;
 use App\Enum\StatusApprovalPermissionEnum;
+use App\Http\Requests\AdminCreatePermissionRequest;
 use App\Http\Requests\PermissionRequest;
 use App\Http\Requests\StatusApprovalRequest;
 use App\Http\Requests\UpdatePermissionRequest;
+use App\Enum\TypeEnum;
 use App\Models\Attendance;
 use App\Models\Permission;
 use App\Services\PermissionService;
@@ -65,6 +67,38 @@ class PermissionController extends Controller
         $data['student_id'] = auth()->user()->student->id;
         $this->permission->store($data);
         return redirect()->back()->with('success', 'Berhasil menyimpan');
+    }
+
+    /**
+     * adminStore — admin creates permission on behalf of a student, auto-approved.
+     */
+    public function adminStore(AdminCreatePermissionRequest $request): RedirectResponse
+    {
+        $data = $request->validated();
+
+        if ($request->hasFile('proof')) {
+            $data['proof'] = $request->file('proof')->store(TypeEnum::PERMISSION->value, 'public');
+        }
+
+        $data['status_approval'] = StatusApprovalPermissionEnum::AGREE->value;
+
+        $permission = $this->permission->store($data);
+
+        $start = Carbon::parse($permission->start);
+        $end   = Carbon::parse($permission->end);
+
+        while ($start <= $end) {
+            if (!$this->attendance->checkAttendanceToday(['student_id' => $permission->student_id, 'created_at' => $start])) {
+                $this->attendance->store([
+                    'student_id' => $permission->student_id,
+                    'status'     => $permission->status,
+                    'created_at' => $start->copy(),
+                ]);
+            }
+            $start->addDay();
+        }
+
+        return redirect()->back()->with('success', 'Berhasil membuat izin untuk siswa');
     }
 
     /**
