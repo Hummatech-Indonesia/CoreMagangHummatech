@@ -82,7 +82,7 @@
                                                 <label for="schoolInput" class="form-label">Sekolah</label>
                                                 <select class="form-select" id="schoolInput" name="school">
                                                     <option value="">Semua Sekolah</option>
-                                                    @foreach ($students->pluck('school')->unique()->sort()->values() as $schoolOption)
+                                                    @foreach ($students->pluck('school')->filter()->map(fn($s) => trim($s))->unique(fn($s) => mb_strtolower($s))->sort()->values() as $schoolOption)
                                                         <option value="{{ $schoolOption }}"
                                                             {{ request()->input('school') == $schoolOption ? ' selected' : '' }}>
                                                             {{ $schoolOption }}
@@ -165,7 +165,7 @@
                             <div class="col-12 col-lg-auto">
                                 <select class="form-select" name="school" onchange="this.form.submit()">
                                     <option value="">Semua Sekolah</option>
-                                    @foreach ($students->pluck('school')->filter()->unique()->sort()->values() as $schoolOpt)
+                                    @foreach ($students->pluck('school')->filter()->map(fn($s) => trim($s))->unique(fn($s) => mb_strtolower($s))->sort()->values() as $schoolOpt)
                                         <option value="{{ $schoolOpt }}"
                                             {{ request()->school == $schoolOpt ? 'selected' : '' }}>
                                             {{ $schoolOpt }}
@@ -230,21 +230,27 @@
                                                         <span class="badge bg-success-subtle text-success py-2 px-3">
                                                             {{ $attendance->attendances[0]->status }}
                                                         </span>
-                                                    @endif
-                                                    @if ($attendance->attendances[0]->status == 'izin')
+                                                    @elseif ($attendance->attendances[0]->status == 'izin')
                                                         <span class="badge bg-warning-subtle text-warning py-2 px-3">
                                                             {{ $attendance->attendances[0]->status }}
                                                         </span>
-                                                    @endif
-                                                    @if ($attendance->attendances[0]->status == 'sakit')
+                                                    @elseif ($attendance->attendances[0]->status == 'sakit')
                                                         <span class="badge bg-warning-subtle text-warning py-2 px-3">
                                                             {{ $attendance->attendances[0]->status }}
                                                         </span>
-                                                    @endif
-                                                    @if ($attendance->attendances[0]->status == 'alpha')
+                                                    @elseif ($attendance->attendances[0]->status == 'alpha')
                                                         <span class="badge bg-danger-subtle text-danger py-2 px-3">
                                                             {{ $attendance->attendances[0]->status }}
                                                         </span>
+                                                    @endif
+                                                @elseif ($attendance->permissions->isNotEmpty())
+                                                    @php $perm = $attendance->permissions->first(); @endphp
+                                                    @if ($perm->status_approval == 'pending')
+                                                        <span class="badge bg-info-subtle text-info py-2 px-3">Izin Pending</span>
+                                                    @elseif ($perm->status_approval == 'agree')
+                                                        <span class="badge bg-warning-subtle text-warning py-2 px-3">Izin Disetujui</span>
+                                                    @elseif ($perm->status_approval == 'reject')
+                                                        <span class="badge bg-danger-subtle text-danger py-2 px-3">Izin Ditolak</span>
                                                     @endif
                                                 @endif
                                             </td>
@@ -328,21 +334,27 @@
                                                     <span class="badge bg-success-subtle text-success py-2 px-3">
                                                         {{ $attendance->attendances[0]->status }}
                                                     </span>
-                                                @endif
-                                                @if ($attendance->attendances[0]->status == 'izin')
+                                                @elseif ($attendance->attendances[0]->status == 'izin')
                                                     <span class="badge bg-warning-subtle text-warning py-2 px-3">
                                                         {{ $attendance->attendances[0]->status }}
                                                     </span>
-                                                @endif
-                                                @if ($attendance->attendances[0]->status == 'sakit')
+                                                @elseif ($attendance->attendances[0]->status == 'sakit')
                                                     <span class="badge bg-warning-subtle text-warning py-2 px-3">
                                                         {{ $attendance->attendances[0]->status }}
                                                     </span>
-                                                @endif
-                                                @if ($attendance->attendances[0]->status == 'alpha')
+                                                @elseif ($attendance->attendances[0]->status == 'alpha')
                                                     <span class="badge bg-danger-subtle text-danger py-2 px-3">
                                                         {{ $attendance->attendances[0]->status }}
                                                     </span>
+                                                @endif
+                                            @elseif ($attendance->permissions->isNotEmpty())
+                                                @php $perm = $attendance->permissions->first(); @endphp
+                                                @if ($perm->status_approval == 'pending')
+                                                    <span class="badge bg-info-subtle text-info py-2 px-3">Izin Pending</span>
+                                                @elseif ($perm->status_approval == 'agree')
+                                                    <span class="badge bg-warning-subtle text-warning py-2 px-3">Izin Disetujui</span>
+                                                @elseif ($perm->status_approval == 'reject')
+                                                    <span class="badge bg-danger-subtle text-danger py-2 px-3">Izin Ditolak</span>
                                                 @endif
                                             @else
                                                 <div class="badge bg-danger-subtle text-danger py-2 px-3">
@@ -350,13 +362,11 @@
                                                         $waktuSaatIni = \Carbon\Carbon::now();
                                                         $waktuJamDelapan = \Carbon\Carbon::today()->setHour(8);
                                                     @endphp
-
                                                     @if ($waktuSaatIni->greaterThan($waktuJamDelapan))
                                                         Alpha
                                                     @else
                                                         Belum Hadir
                                                     @endif
-
                                                 </div>
                                             @endif
                                         </td>

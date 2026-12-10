@@ -194,6 +194,13 @@
                         <i class="ri-bank-card-line"></i> <span data-key="t-dashboards">RFID</span>
                     </a>
                 </li>
+                <li class="menu-title"><span data-key="t-menu">Konfigurasi</span></li>
+                <li class="nav-item">
+                    <a class="nav-link menu-link {{ request()->is('administrator/setting*') ? 'active' : '' }}"
+                        href="{{ url('administrator/setting') }}">
+                        <i class="ri-settings-3-line"></i> <span data-key="t-dashboards">Pengaturan</span>
+                    </a>
+                </li>
                 {{--
                 <li class="nav-item">
                     <a class="nav-link menu-link " href="">

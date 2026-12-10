@@ -62,7 +62,8 @@ use App\Http\Controllers\Admin\{
     RfidController,
     StudentRejectedController,
     StudentProgressPresentationController,
-    StudentProgressProjectController
+    StudentProgressProjectController,
+    SettingController
 };
 
 use App\Http\Controllers\StudentOfline\{
@@ -155,6 +156,11 @@ Route::prefix('administrator')->name(RolesEnum::ADMIN->value)->middleware(['role
         Route::get('/', [AttendanceController::class, 'index'])->name('index');
         Route::patch('max-late', [AttendanceController::class, 'storeMaxLate'])->name('maxlate.store');
         Route::get('export/excel', [AdminAbsentController::class, 'export_excel'])->name('export.excel');
+    });
+
+    Route::prefix('setting')->name('.setting.')->group(function () {
+        Route::get('/', [SettingController::class, 'index'])->name('index');
+        Route::put('/', [SettingController::class, 'update'])->name('update');
     });
 
     Route::prefix('permission')->name('.permission.')->group(function () {

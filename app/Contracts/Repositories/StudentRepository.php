@@ -124,12 +124,17 @@ class StudentRepository extends BaseRepository implements StudentInterface
     public function listAttendance(Request $request): mixed
     {
         $date = now();
-        // $finishDate = Carbon::now()->format('Y-m-d');
         if ($request->filled('date')) {
             $date = $request->date;
         }
         return $this->model->query()
-            ->whereNotNull('rfid')
+            ->where(function ($q) use ($date) {
+                $q->whereNotNull('rfid')
+                  ->orWhereHas('permissions', function ($q2) use ($date) {
+                      $q2->whereDate('start', '<=', $date)
+                         ->whereDate('end', '>=', $date);
+                  });
+            })
             ->where('internship_type', InternshipTypeEnum::ONLINE->value)
             ->withCount([
                 'attendances' => function ($query) {
@@ -145,7 +150,11 @@ class StudentRepository extends BaseRepository implements StudentInterface
             ->with([
                 'attendances' => function ($query) use ($date) {
                     $query->whereDate('created_at', $date);
-                }
+                },
+                'permissions' => function ($query) use ($date) {
+                    $query->whereDate('start', '<=', $date)
+                          ->whereDate('end', '>=', $date);
+                },
             ])
             ->whereDate('finish_date', '>', $date)
             ->whereDate('start_date', '<=', $date)
@@ -163,12 +172,17 @@ class StudentRepository extends BaseRepository implements StudentInterface
     public function listOfflineAttendance(Request $request): mixed
     {
         $date = now();
-        // $finishDate = Carbon::now()->format('Y-m-d');
         if ($request->filled('date')) {
             $date = $request->date;
         }
         return $this->model->query()
-            ->whereNotNull('rfid')
+            ->where(function ($q) use ($date) {
+                $q->whereNotNull('rfid')
+                  ->orWhereHas('permissions', function ($q2) use ($date) {
+                      $q2->whereDate('start', '<=', $date)
+                         ->whereDate('end', '>=', $date);
+                  });
+            })
             ->when($request->name, function ($query) use ($request) {
                 $query->where('name', 'LIKE', '%' . $request->name . '%');
             })
@@ -184,7 +198,11 @@ class StudentRepository extends BaseRepository implements StudentInterface
             ->with([
                 'attendances' => function ($query) use ($date) {
                     $query->whereDate('created_at', $date);
-                }
+                },
+                'permissions' => function ($query) use ($date) {
+                    $query->whereDate('start', '<=', $date)
+                          ->whereDate('end', '>=', $date);
+                },
             ])
             ->whereDate('finish_date', '>', $date)
             ->whereDate('start_date', '<=', $date)

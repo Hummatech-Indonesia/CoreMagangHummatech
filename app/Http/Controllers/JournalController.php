@@ -17,6 +17,7 @@ use App\Contracts\Interfaces\SignatureInterface;
 use App\Contracts\Interfaces\StudentInterface;
 use App\Models\DataAdmin;
 use App\Models\Letterhead;
+use App\Models\Setting;
 use App\Models\Signature;
 use App\Models\Student;
 use App\Exports\JournalExport;
@@ -63,7 +64,10 @@ class JournalController extends Controller
         $year = request()->get('year', $years->first());
         $month = request()->get('month', $months->first());
 
-        return view('student_online_&_offline.journal.index', compact('journals', 'years', 'months', 'year', 'month'));
+        $journalStartTime = Setting::getValue('journal_start_time', '15:30');
+        $journalEndTime   = Setting::getValue('journal_end_time', '20:00');
+
+        return view('student_online_&_offline.journal.index', compact('journals', 'years', 'months', 'year', 'month', 'journalStartTime', 'journalEndTime'));
     }
 
 
@@ -88,8 +92,12 @@ class JournalController extends Controller
     {
         try {
             $currentDate = Carbon::now()->locale('id_ID')->setTimezone('Asia/Jakarta')->isoFormat('HH:mm:ss');
-            if ($currentDate < '16:00:00' || $currentDate > '23:59:00') {
-                return redirect()->back()->with('warning', 'Waktu pengumpulan adalah jam 4 sore sampai 12 malam');
+            $startTime = Setting::getValue('journal_start_time', '15:30') . ':00';
+            $endTime   = Setting::getValue('journal_end_time', '20:00') . ':00';
+            if ($currentDate < $startTime || $currentDate > $endTime) {
+                $start = substr($startTime, 0, 5);
+                $end   = substr($endTime, 0, 5);
+                return redirect()->back()->with('warning', "Jurnal hanya bisa diisi antara jam {$start} - {$end} WIB");
             } else {
                 $existingData = $this->journal->where('created_at', '>=', now()->startOfDay());
                 if ($existingData) {

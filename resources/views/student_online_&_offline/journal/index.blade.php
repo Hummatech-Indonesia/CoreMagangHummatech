@@ -145,6 +145,13 @@
             </div>
         </div>
     </div>
+    <div class="alert alert-info d-flex align-items-center gap-2 py-2 mb-3" role="alert">
+        <i class="ri-time-line fs-5"></i>
+        <span>
+            Jurnal dapat diisi mulai pukul <strong>{{ $journalStartTime ?? '15:30' }} WIB</strong>
+            hingga pukul <strong>{{ $journalEndTime ?? '20:00' }} WIB</strong>.
+        </span>
+    </div>
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
         <h4 class="mb-0">
             Data Jurnal
