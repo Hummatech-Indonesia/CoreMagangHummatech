@@ -117,12 +117,14 @@ class PelanggaranSiswaController extends Controller
         $import = new PelanggaranSiswaImport();
         Excel::import($import, $request->file('file'));
 
-        $msg = "Import selesai: {$import->success} data berhasil.";
-        if ($import->errors) {
-            $msg .= ' Gagal: ' . implode('; ', $import->errors);
-        }
+        $failCount = count($import->errors);
+        $total     = $import->success + $failCount;
 
-        return redirect()->back()->with('success', $msg);
+        return redirect()->back()
+            ->with('import_total',   $total)
+            ->with('import_success', $import->success)
+            ->with('import_fail',    $failCount)
+            ->with('import_errors',  $import->errors);
     }
 
     // --- Export ---

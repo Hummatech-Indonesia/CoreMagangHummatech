@@ -9,12 +9,16 @@ use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Maatwebsite\Excel\Concerns\ToCollection;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
-use Maatwebsite\Excel\Concerns\WithValidation;
 
 class PelanggaranSiswaImport implements ToCollection, WithHeadingRow
 {
     public array $errors  = [];
     public int   $success = 0;
+
+    public function failCount(): int
+    {
+        return count($this->errors);
+    }
 
     public function collection(Collection $rows)
     {
