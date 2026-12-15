@@ -18,7 +18,12 @@ class KategoriPelanggaranController extends Controller
     public function index(Request $request)
     {
         $data = $this->kategori->search($request);
-        return response()->json($data);
+
+        if ($request->wantsJson()) {
+            return response()->json($data);
+        }
+
+        return view('admin.page.kategori-pelanggaran.index', compact('data'));
     }
 
     public function store(Request $request)

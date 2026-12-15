@@ -24,7 +24,28 @@ class PelanggaranSiswaController extends Controller
     public function index(Request $request)
     {
         $data = $this->pelanggaran->search($request);
-        return response()->json($data);
+
+        if ($request->wantsJson()) {
+            return response()->json($data);
+        }
+
+        $data->getCollection()->load(['student.division', 'student.studentTeams.hummataskTeam']);
+        $studentIds = $data->getCollection()->pluck('student_id')->unique()->all();
+        $studentStats = \App\Models\PelanggaranSiswa::query()
+            ->whereIn('student_id', $studentIds)
+            ->join('kategori_pelanggarans', 'pelanggaran_siswas.kategori_pelanggaran_id', '=', 'kategori_pelanggarans.id')
+            ->get(['pelanggaran_siswas.student_id', 'pelanggaran_siswas.kategori_pelanggaran_id', 'kategori_pelanggarans.bobot_poin'])
+            ->groupBy('student_id')
+            ->map(fn($rows) => [
+                'total'    => $rows->count(),
+                'poin'     => $rows->sum('bobot_poin'),
+                'by_jenis' => $rows->countBy('kategori_pelanggaran_id')->all(),
+            ]);
+
+        $kategoris = $this->kategori->getAktif();
+        $students  = $this->student->getStudentAccepted();
+
+        return view('admin.page.pelanggaran-siswa.index', compact('data', 'kategoris', 'students', 'studentStats'));
     }
 
     public function store(Request $request)

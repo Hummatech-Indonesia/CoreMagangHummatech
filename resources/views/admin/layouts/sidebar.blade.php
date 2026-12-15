@@ -117,11 +117,11 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link menu-link" href="#sidebarCharts1" data-bs-toggle="collapse" role="button"
-                        aria-expanded="{{ request()->is('administrator/journal*') || request()->is('administrator/absent*') ? 'true' : 'false' }}"
+                        aria-expanded="{{ request()->is('administrator/journal*') || request()->is('administrator/absent*') || request()->is('administrator/pelanggaran-siswa*') || request()->is('administrator/kategori-pelanggaran*') ? 'true' : 'false' }}"
                         aria-controls="sidebarCharts">
                         <i class="ri-article-line"></i> <span data-key="t-charts">Pendataan Admin</span>
                     </a>
-                    <div class="collapse menu-dropdown {{ request()->is('administrator/journal*') || request()->is('administrator/absent*') ? 'show' : '' }}"
+                    <div class="collapse menu-dropdown {{ request()->is('administrator/journal*') || request()->is('administrator/absent*') || request()->is('administrator/pelanggaran-siswa*') || request()->is('administrator/kategori-pelanggaran*') ? 'show' : '' }}"
                         id="sidebarCharts1">
                         <ul class="nav nav-sm flex-column">
                             <li class="nav-item">
@@ -133,6 +133,11 @@
                                 <a href="{{ url('administrator/absent') }}"
                                     class="nav-link {{ request()->is('administrator/absent*') ? 'active' : '' }}"
                                     data-key="t-echarts">Absensi</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('administrator.pelanggaran-siswa.index') }}"
+                                    class="nav-link {{ request()->is('administrator/pelanggaran-siswa*') || request()->is('administrator/kategori-pelanggaran*') ? 'active' : '' }}"
+                                    data-key="t-pelanggaran">Pelanggaran</a>
                             </li>
                             {{-- <li class="nav-item">
                                 <a href="" class="nav-link" data-key="t-echarts">Report</a>

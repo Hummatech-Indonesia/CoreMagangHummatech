@@ -23,7 +23,13 @@ class PelanggaranSiswaController extends Controller
         $studentId = auth()->user()->student->id;
         $data = $this->pelanggaran->getByStudent($studentId, $request);
 
-        return response()->json($data);
+        if ($request->wantsJson()) {
+            return response()->json($data);
+        }
+
+        $summary = $this->pelanggaran->summaryByStudent($studentId);
+
+        return view('student_offline.pelanggaran.index', compact('data', 'summary'));
     }
 
     public function show(int $id)
