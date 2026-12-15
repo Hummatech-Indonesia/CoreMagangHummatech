@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use Carbon\Carbon;
 use App\Models\Journal;
+use App\Models\Setting;
+use App\Enum\StatusJournalEnum;
 use App\Services\JournalService;
 use App\Http\Requests\StoreJournalRequest;
 use App\Http\Requests\UpdateJournalRequest;
@@ -41,20 +43,29 @@ class JournalController extends Controller
     public function store(StoreJournalRequest $request)
     {
         $currentDate = Carbon::now()->locale('id_ID')->setTimezone('Asia/Jakarta')->isoFormat('HH:mm:ss');
-        if ($currentDate < '16:00:00' || $currentDate > '23:59:00') {
-            return ResponseHelper::error(null, "Waktu pengumpulan adalah jam 4 sore sampai 12 malam.");
-        } else {
-            $existingData = $this->journal->where('created_at', '>=', now()->startOfDay());
-            if ($existingData) {
-                return ResponseHelper::error(null, "Anda Telah Mengisi Jurnal Hari ini.");
-            }
-            if (now()->isWeekend()) {
-                return ResponseHelper::error(null, "Hari Ini Libur");
-            }
-            $data = $this->service->store($request);
-            $this->journal->store($data);
-            return ResponseHelper::success($data);
+        $startTime   = Setting::getValue('journal_start_time', '15:30') . ':00';
+        $endTime     = Setting::getValue('journal_end_time', '20:00') . ':00';
+
+        if ($currentDate < $startTime) {
+            $start = substr($startTime, 0, 5);
+            return ResponseHelper::error(null, "Waktu pengumpulan jurnal dimulai jam {$start} WIB.");
         }
+
+        if (now()->isWeekend()) {
+            return ResponseHelper::error(null, "Hari Ini Libur");
+        }
+
+        $existingData = $this->journal->where('created_at', '>=', now()->startOfDay());
+        if ($existingData) {
+            return ResponseHelper::error(null, "Anda Telah Mengisi Jurnal Hari ini.");
+        }
+
+        $data = $this->service->store($request);
+        if ($currentDate > $endTime) {
+            $data['status'] = StatusJournalEnum::TERLAMBAT->value;
+        }
+        $this->journal->store($data);
+        return ResponseHelper::success($data);
     }
 
     /**

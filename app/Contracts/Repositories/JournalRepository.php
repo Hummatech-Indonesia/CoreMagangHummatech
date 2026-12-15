@@ -76,7 +76,7 @@ class JournalRepository extends BaseRepository implements JournalInterface
     public function store(array $data): mixed
     {
         $data['student_id'] = auth()->user()->student->id;
-        $data['status'] = StatusJournalEnum::FILLIN->value;
+        $data['status'] = $data['status'] ?? StatusJournalEnum::FILLIN->value;
         return $this->model->query()->create($data);
     }
 

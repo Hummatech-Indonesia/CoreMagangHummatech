@@ -63,8 +63,11 @@ use App\Http\Controllers\Admin\{
     StudentRejectedController,
     StudentProgressPresentationController,
     StudentProgressProjectController,
-    SettingController
+    SettingController,
+    KategoriPelanggaranController,
+    PelanggaranSiswaController as AdminPelanggaranSiswaController
 };
+use App\Http\Controllers\PelanggaranSiswaController;
 
 use App\Http\Controllers\StudentOfline\{
     PicketOfflineController,
@@ -161,6 +164,23 @@ Route::prefix('administrator')->name(RolesEnum::ADMIN->value)->middleware(['role
     Route::prefix('setting')->name('.setting.')->group(function () {
         Route::get('/', [SettingController::class, 'index'])->name('index');
         Route::put('/', [SettingController::class, 'update'])->name('update');
+    });
+
+    Route::prefix('kategori-pelanggaran')->name('.kategori-pelanggaran.')->group(function () {
+        Route::get('/', [KategoriPelanggaranController::class, 'index'])->name('index');
+        Route::post('store', [KategoriPelanggaranController::class, 'store'])->name('store');
+        Route::put('{id}', [KategoriPelanggaranController::class, 'update'])->name('update');
+        Route::delete('{id}', [KategoriPelanggaranController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('pelanggaran-siswa')->name('.pelanggaran-siswa.')->group(function () {
+        Route::get('/', [AdminPelanggaranSiswaController::class, 'index'])->name('index');
+        Route::post('store', [AdminPelanggaranSiswaController::class, 'store'])->name('store');
+        Route::put('{id}', [AdminPelanggaranSiswaController::class, 'update'])->name('update');
+        Route::delete('{id}', [AdminPelanggaranSiswaController::class, 'destroy'])->name('destroy');
+        Route::get('import/template', [AdminPelanggaranSiswaController::class, 'importTemplate'])->name('import.template');
+        Route::post('import/upload', [AdminPelanggaranSiswaController::class, 'importUpload'])->name('import.upload');
+        Route::get('export', [AdminPelanggaranSiswaController::class, 'export'])->name('export');
     });
 
     Route::prefix('permission')->name('.permission.')->group(function () {
@@ -513,6 +533,12 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 
 Route::middleware('auth')->group(function () {
     Route::post('permission', [PermissionController::class, 'store'])->name('permission.store');
+
+    Route::prefix('pelanggaran-saya')->name('pelanggaran-saya.')->group(function () {
+        Route::get('summary', [PelanggaranSiswaController::class, 'summary'])->name('summary');
+        Route::get('/', [PelanggaranSiswaController::class, 'index'])->name('index');
+        Route::get('{id}', [PelanggaranSiswaController::class, 'show'])->name('show');
+    });
     Route::put('journal/{journal}', [JournalController::class, 'update'])->name('journal.update');
     Route::post('create/journal', [JournalController::class, 'store'])->name('journal.create');
     Route::prefix('letterhead')->name('letterhead.')->group(function () {

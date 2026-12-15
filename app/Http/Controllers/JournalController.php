@@ -94,23 +94,28 @@ class JournalController extends Controller
             $currentDate = Carbon::now()->locale('id_ID')->setTimezone('Asia/Jakarta')->isoFormat('HH:mm:ss');
             $startTime = Setting::getValue('journal_start_time', '15:30') . ':00';
             $endTime   = Setting::getValue('journal_end_time', '20:00') . ':00';
-            if ($currentDate < $startTime || $currentDate > $endTime) {
+
+            if ($currentDate < $startTime) {
                 $start = substr($startTime, 0, 5);
                 $end   = substr($endTime, 0, 5);
-                return redirect()->back()->with('warning', "Jurnal hanya bisa diisi antara jam {$start} - {$end} WIB");
-            } else {
-                $existingData = $this->journal->where('created_at', '>=', now()->startOfDay());
-                if ($existingData) {
-                    return redirect()->back()->with('warning', 'Anda Telah Mengisi Jurnal Hari ini.');
-                }
-
-                if (now()->isWeekend()) {
-                    return redirect()->back()->with('warning', 'Hari ini adalah hari libur.');
-                }
-                $data = $this->service->store($request);
-                $this->journal->store($data);
-                return redirect()->back()->with('success', 'Jurnal Berhasil Ditambahkan');
+                return redirect()->back()->with('warning', "Jurnal hanya bisa diisi mulai jam {$start} WIB");
             }
+
+            if (now()->isWeekend()) {
+                return redirect()->back()->with('warning', 'Hari ini adalah hari libur.');
+            }
+
+            $existingData = $this->journal->where('created_at', '>=', now()->startOfDay());
+            if ($existingData) {
+                return redirect()->back()->with('warning', 'Anda Telah Mengisi Jurnal Hari ini.');
+            }
+
+            $data = $this->service->store($request);
+            if ($currentDate > $endTime) {
+                $data['status'] = \App\Enum\StatusJournalEnum::TERLAMBAT->value;
+            }
+            $this->journal->store($data);
+            return redirect()->back()->with('success', 'Jurnal Berhasil Ditambahkan');
         } catch (\Throwable $th) {
             return back()->with('error', 'Gagal Mengisi Jurnal, ' . $th->getMessage());
         }
