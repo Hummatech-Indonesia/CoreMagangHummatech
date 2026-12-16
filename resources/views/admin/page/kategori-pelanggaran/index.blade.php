@@ -683,7 +683,12 @@
                                         </button>
                                         <button type="button" class="kp-action-btn kp-btn-delete btn-delete"
                                             title="Hapus"
-                                            data-url="{{ route('administrator.kategori-pelanggaran.destroy', $item->id) }}">
+                                            data-url="{{ route('administrator.kategori-pelanggaran.destroy', $item->id) }}"
+                                            data-nama="{{ $item->nama_pelanggaran }}"
+                                            data-kategori="{{ $item->kategori }}"
+                                            data-bobot="{{ $item->bobot_poin }}"
+                                            data-status="{{ $item->status_master }}"
+                                            data-sanksi="{{ $item->sanksi_tindakan }}">
                                             <i class="ri-delete-bin-line"></i>
                                         </button>
                                     </div>
@@ -851,7 +856,7 @@
         </div>
     </div>
 
-    @include('admin.components.delete-modal-component')
+    @include('admin.components.delete-pelanggaran-modal')
     @include('admin.components.custom-select-component')
 @endsection
 
@@ -911,9 +916,20 @@
 
             document.querySelectorAll('.btn-delete').forEach(function (btn) {
                 btn.addEventListener('click', function () {
-                    const deleteForm = document.getElementById('form-delete');
-                    deleteForm.action = btn.dataset.url;
-                    bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-delete')).show();
+                    window.openDeletePelanggaranModal({
+                        url: btn.dataset.url,
+                        title: 'Hapus Kategori Pelanggaran',
+                        subtitle: 'Konfirmasi penghapusan master kategori pelanggaran.',
+                        confirmText: 'Apakah Anda yakin ingin menghapus kategori pelanggaran berikut?',
+                        description: 'Master kategori pelanggaran yang dihapus tidak dapat dikembalikan lagi.',
+                        name: btn.dataset.nama || '-',
+                        badge: btn.dataset.kategori || '',
+                        detail: btn.dataset.sanksi || '',
+                        meta: [
+                            { label: 'Bobot Poin', icon: 'ri-scales-3-line', text: (btn.dataset.bobot || 0) + ' Poin' },
+                            { label: 'Status Master', icon: 'ri-checkbox-circle-line', text: btn.dataset.status || '-' }
+                        ]
+                    });
                 });
             });
 

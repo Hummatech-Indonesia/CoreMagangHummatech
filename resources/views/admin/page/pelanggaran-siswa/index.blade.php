@@ -1432,7 +1432,12 @@
                                         </button>
                                         <button type="button" class="ps-action-btn ps-btn-delete btn-delete"
                                             title="Hapus"
-                                            data-url="{{ route('administrator.pelanggaran-siswa.destroy', $item->id) }}">
+                                            data-url="{{ route('administrator.pelanggaran-siswa.destroy', $item->id) }}"
+                                            data-name="{{ $item->student->name ?? '-' }}"
+                                            data-jenis="{{ $item->kategoriPelanggaran->nama_pelanggaran ?? '-' }}"
+                                            data-tanggal="{{ \Carbon\Carbon::parse($item->tanggal_pelanggaran)->locale('id')->translatedFormat('d M Y') }}"
+                                            data-poin="{{ $item->kategoriPelanggaran->bobot_poin ?? 0 }}"
+                                            data-kategori="{{ $item->kategori }}">
                                             <i class="ri-delete-bin-line"></i>
                                         </button>
                                     </div>
@@ -2186,7 +2191,7 @@
         </div>
     </div>
 
-    @include('admin.components.delete-modal-component')
+    @include('admin.components.delete-pelanggaran-modal')
     @include('admin.components.custom-select-component')
 @endsection
 
@@ -2404,9 +2409,24 @@
 
             function openDeleteFromDetail() {
                 if (!currentDetail) return;
+                const payload = {
+                    url: currentDetail.delete_url,
+                    title: 'Hapus Pelanggaran Siswa',
+                    subtitle: 'Konfirmasi penghapusan catatan pelanggaran siswa.',
+                    confirmText: 'Apakah Anda yakin ingin menghapus data pelanggaran siswa berikut?',
+                    description: 'Data pelanggaran beserta lampiran bukti terkait akan dihapus permanen dan tidak dapat dikembalikan.',
+                    name: currentDetail.nama || '-',
+                    badge: currentDetail.kategori || '',
+                    detail: currentDetail.jenis || '-',
+                    meta: [
+                        { label: 'Tanggal Pelanggaran', icon: 'ri-calendar-line', text: currentDetail.tanggal_fmt || '-' },
+                        { label: 'Bobot Poin', icon: 'ri-scales-3-line', text: (currentDetail.bobot_poin ?? 0) + ' Poin' }
+                    ]
+                };
+                detailModalEl.addEventListener('hidden.bs.modal', function () {
+                    window.openDeletePelanggaranModal(payload);
+                }, { once: true });
                 detailModal.hide();
-                document.getElementById('form-delete').action = currentDetail.delete_url;
-                bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-delete')).show();
             }
 
             document.getElementById('detail-btn-delete').addEventListener('click', openDeleteFromDetail);
@@ -2414,9 +2434,20 @@
 
             document.querySelectorAll('.btn-delete').forEach(function (btn) {
                 btn.addEventListener('click', function () {
-                    const deleteForm = document.getElementById('form-delete');
-                    deleteForm.action = btn.dataset.url;
-                    bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-delete')).show();
+                    window.openDeletePelanggaranModal({
+                        url: btn.dataset.url,
+                        title: 'Hapus Pelanggaran Siswa',
+                        subtitle: 'Konfirmasi penghapusan catatan pelanggaran siswa.',
+                        confirmText: 'Apakah Anda yakin ingin menghapus data pelanggaran siswa berikut?',
+                        description: 'Data pelanggaran beserta lampiran bukti terkait akan dihapus permanen dan tidak dapat dikembalikan.',
+                        name: btn.dataset.name || '-',
+                        badge: btn.dataset.kategori || '',
+                        detail: btn.dataset.jenis || '-',
+                        meta: [
+                            { label: 'Tanggal Pelanggaran', icon: 'ri-calendar-line', text: btn.dataset.tanggal || '-' },
+                            { label: 'Bobot Poin', icon: 'ri-scales-3-line', text: (btn.dataset.poin || 0) + ' Poin' }
+                        ]
+                    });
                 });
             });
 
