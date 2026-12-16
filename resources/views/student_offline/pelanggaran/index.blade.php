@@ -47,82 +47,6 @@
             color: #2563eb;
         }
 
-        .plg-stat-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 16px;
-            margin-bottom: 22px;
-        }
-
-        .plg-stat-card {
-            background: #ffffff;
-            border-radius: 14px;
-            padding: 20px 22px;
-            border: 1px solid #e5e9f2;
-            border-left-width: 5px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-        }
-
-        .plg-stat-purple {
-            border-color: #c7d2fe;
-            border-left-color: #4f46e5;
-            background: linear-gradient(90deg, #eef2ff 0%, #ffffff 55%);
-        }
-
-        .plg-stat-orange {
-            border-color: #fed7aa;
-            border-left-color: #ea580c;
-            background: linear-gradient(90deg, #fff7ed 0%, #ffffff 55%);
-        }
-
-        .plg-stat-green {
-            border-color: #a7f3d0;
-            border-left-color: #059669;
-            background: linear-gradient(90deg, #ecfdf5 0%, #ffffff 55%);
-        }
-
-        .plg-stat-red {
-            border-color: #fecaca;
-            border-left-color: #dc2626;
-            background: linear-gradient(90deg, #fef2f2 0%, #ffffff 55%);
-        }
-
-        .plg-stat-label {
-            font-size: 13.5px;
-            font-weight: 600;
-            color: #374151;
-            margin-bottom: 8px;
-        }
-
-        .plg-stat-value {
-            font-size: 28px;
-            font-weight: 700;
-            line-height: 1.15;
-            margin-bottom: 8px;
-        }
-
-        .plg-stat-sub {
-            font-size: 12px;
-            color: #6b7280;
-            margin: 0;
-        }
-
-        .plg-stat-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            color: #ffffff;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            flex-shrink: 0;
-        }
-
         .plg-card {
             background: #ffffff;
             border: 1px solid #e5e9f2;
@@ -521,13 +445,6 @@
             align-items: flex-start;
         }
 
-        /* Responsive: Tablet (<= 992px) -> 2 cols, Mobile (<= 576px) -> 1 col + card table */
-        @media (max-width: 992px) {
-            .plg-stat-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
         @media (max-width: 768px) {
             .plg-card-header {
                 padding: 18px 16px 14px;
@@ -559,67 +476,12 @@
         }
 
         @media (max-width: 576px) {
-            .plg-stat-grid {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-
             .plg-banner-title {
                 font-size: 20px;
             }
 
-            .plg-table-box {
-                border: 0;
-                overflow-x: visible;
-            }
-
-            .plg-table thead {
-                display: none;
-            }
-
-            .plg-table,
-            .plg-table tbody,
-            .plg-table tr,
-            .plg-table td {
-                display: block;
-                width: 100%;
-            }
-
-            .plg-table tbody tr.plg-data-row {
-                border: 1px solid #e5e9f2;
-                border-radius: 10px;
-                margin-bottom: 12px;
-                padding: 12px 14px;
-                background: #ffffff !important;
-            }
-
-            .plg-table tbody tr.plg-data-row td {
-                padding: 6px 0;
-                border: 0;
-                text-align: left !important;
-                display: flex;
-                justify-content: space-between;
-                align-items: flex-start;
-                gap: 12px;
-            }
-
-            .plg-table tbody tr.plg-data-row td::before {
-                content: attr(data-label);
-                font-weight: 600;
-                color: #6b7280;
-                font-size: 12px;
-                flex-shrink: 0;
-                min-width: 88px;
-                padding-top: 2px;
-            }
-
-            .plg-table tbody tr.plg-data-row td > * {
-                text-align: right;
-            }
-
-            .plg-badge-selesai,
-            .plg-badge-tanggungan {
-                min-width: 0;
+            .plg-table {
+                min-width: 720px;
             }
 
             .plg-modal .modal-header,
@@ -651,53 +513,109 @@
     </div>
 
     {{-- 4 Kartu Statistik (Figma 30503:23127) --}}
-    <div class="plg-stat-grid">
-        <div class="plg-stat-card plg-stat-purple">
-            <div>
-                <div class="plg-stat-label">Total Pelanggaran</div>
-                <div class="plg-stat-value" style="color: #312e81;">{{ $summary['total_pelanggaran'] ?? 0 }}</div>
-                <p class="plg-stat-sub">
-                    {{ $summary['breakdown']['Berat'] ?? 0 }} Berat &bull;
-                    {{ $summary['breakdown']['Sedang'] ?? 0 }} Sedang &bull;
-                    {{ $summary['breakdown']['Ringan'] ?? 0 }} Ringan
-                </p>
+    <div class="row">
+        <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card mb-4 bg-light-primary shadow-none">
+                <div class="card-body">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-primary text-light rounded d-flex align-items-center justify-content-center flex-shrink-0"
+                            style="width: 42px; height: 42px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-shield-exclamation">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3" />
+                                <path d="M12 8v4" />
+                                <path d="M12 16h.01" />
+                            </svg>
+                        </div>
+                        <h6 class="card-subtitle mb-0">Total Pelanggaran</h6>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="d-flex justify-content-between align-items-baseline">
+                            <h3 class="mb-0">{{ $summary['total_pelanggaran'] ?? 0 }} Kali</h3>
+                            <span class="ms-auto text-muted">Pelanggaran</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <span class="plg-stat-icon" style="background: #4f46e5; box-shadow: 0 6px 14px rgba(79, 70, 229, 0.28);">
-                <i class="ti ti-clock"></i>
-            </span>
         </div>
 
-        <div class="plg-stat-card plg-stat-orange">
-            <div>
-                <div class="plg-stat-label">Tanggungan Pelanggaran</div>
-                <div class="plg-stat-value" style="color: #c2410c;">{{ $summary['tanggungan_pelanggaran'] ?? 0 }}</div>
-                <p class="plg-stat-sub">Perlu tindak lanjut / pembinaan</p>
+        <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card mb-4 bg-light-warning shadow-none">
+                <div class="card-body">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-warning text-light rounded d-flex align-items-center justify-content-center flex-shrink-0"
+                            style="width: 42px; height: 42px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-clock">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+                                <path d="M12 7v5l3 3" />
+                            </svg>
+                        </div>
+                        <h6 class="card-subtitle mb-0">Tanggungan Pelanggaran</h6>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="d-flex justify-content-between align-items-baseline">
+                            <h3 class="mb-0">{{ $summary['tanggungan_pelanggaran'] ?? 0 }} Kali</h3>
+                            <span class="ms-auto text-muted">Pelanggaran</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <span class="plg-stat-icon" style="background: #ea580c; box-shadow: 0 6px 14px rgba(234, 88, 12, 0.28);">
-                <i class="ti ti-alert-triangle"></i>
-            </span>
         </div>
 
-        <div class="plg-stat-card plg-stat-green">
-            <div>
-                <div class="plg-stat-label">Pelanggaran Selesai</div>
-                <div class="plg-stat-value" style="color: #047857;">{{ $summary['pelanggaran_selesai'] ?? 0 }}</div>
-                <p class="plg-stat-sub">Sudah terselesaikan dengan baik</p>
+        <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card mb-4 bg-light-success shadow-none">
+                <div class="card-body">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-success text-light rounded d-flex align-items-center justify-content-center flex-shrink-0"
+                            style="width: 42px; height: 42px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-circle-check">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                                <path d="M9 12l2 2l4 -4" />
+                            </svg>
+                        </div>
+                        <h6 class="card-subtitle mb-0">Pelanggaran Selesai</h6>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="d-flex justify-content-between align-items-baseline">
+                            <h3 class="mb-0">{{ $summary['pelanggaran_selesai'] ?? 0 }} Kali</h3>
+                            <span class="ms-auto text-muted">Pelanggaran</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <span class="plg-stat-icon" style="background: #059669; box-shadow: 0 6px 14px rgba(5, 150, 105, 0.28);">
-                <i class="ti ti-circle-check"></i>
-            </span>
         </div>
 
-        <div class="plg-stat-card plg-stat-red">
-            <div>
-                <div class="plg-stat-label">Total Poin</div>
-                <div class="plg-stat-value" style="color: #b91c1c;">{{ $summary['total_poin'] ?? 0 }} Poin</div>
-                <p class="plg-stat-sub">Akumulasi poin pelanggaran aktif</p>
+        <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card mb-4 bg-light-danger shadow-none">
+                <div class="card-body">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-danger text-light rounded d-flex align-items-center justify-content-center flex-shrink-0"
+                            style="width: 42px; height: 42px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-star">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z" />
+                            </svg>
+                        </div>
+                        <h6 class="card-subtitle mb-0">Total Poin</h6>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="d-flex justify-content-between align-items-baseline">
+                            <h3 class="mb-0">{{ $summary['total_poin'] ?? 0 }} Poin</h3>
+                            <span class="ms-auto text-muted">Akumulasi</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <span class="plg-stat-icon" style="background: #dc2626; box-shadow: 0 6px 14px rgba(220, 38, 38, 0.28);">
-                <i class="ti ti-award"></i>
-            </span>
         </div>
     </div>
 
@@ -1004,6 +922,8 @@
             </div>
         </div>
     </div>
+
+    @include('admin.components.custom-select-component')
 @endsection
 
 @section('script')
