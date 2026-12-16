@@ -73,46 +73,6 @@
             align-items: center;
         }
 
-        .btn-kp-import {
-            background: #eef2ff;
-            border: 1px solid #c7d2fe;
-            color: #4b3bc4;
-            border-radius: 10px;
-            height: 44px;
-            padding: 0 18px;
-            font-weight: 500;
-            font-size: 14px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .btn-kp-import:hover {
-            background: #e0e7ff;
-            color: #3730a3;
-        }
-
-        .btn-kp-export {
-            background: #4b3bc4;
-            border: 1px solid #4b3bc4;
-            color: #ffffff;
-            border-radius: 10px;
-            height: 44px;
-            padding: 0 18px;
-            font-weight: 500;
-            font-size: 14px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .btn-kp-export:hover {
-            background: #3f31a8;
-            color: #ffffff;
-        }
-
         .kp-filter-bar {
             display: flex;
             flex-wrap: wrap;
@@ -604,16 +564,6 @@
                     <p class="kp-subtitle">Kelola daftar jenis pelanggaran, kategori tingkat pelanggaran, bobot poin, dan sanksi default</p>
                 </div>
                 <div class="kp-header-actions">
-                    <button type="button" class="btn-kp-import"
-                        onclick="iziToast.info({ title: 'Info', message: 'Import master kategori belum tersedia di backend.', position: 'topRight' })">
-                        <i class="ri-upload-2-line"></i>
-                        <span>Import</span>
-                    </button>
-                    <button type="button" class="btn-kp-export"
-                        onclick="iziToast.info({ title: 'Info', message: 'Export master kategori belum tersedia di backend.', position: 'topRight' })">
-                        <i class="ri-download-2-line"></i>
-                        <span>Export</span>
-                    </button>
                     <button type="button" class="btn-kp-add" id="btn-open-create">
                         <i class="ri-add-line fs-18"></i>
                         <span>Tambah Kategori</span>
@@ -644,7 +594,7 @@
                 <form action="{{ route('administrator.kategori-pelanggaran.index') }}" method="GET" class="kp-filter-bar" id="kp-filter-form">
                 <div class="kp-search-group">
                     <input type="text" class="form-control" name="search" value="{{ request('search') }}"
-                        placeholder="Cari jenis pelanggaran / sanksi...">
+                        placeholder="Cari jenis pelanggaran...">
                     <button type="submit" class="kp-search-btn" aria-label="Cari">
                         <i class="ri-search-line"></i>
                     </button>
@@ -902,6 +852,7 @@
     </div>
 
     @include('admin.components.delete-modal-component')
+    @include('admin.components.custom-select-component')
 @endsection
 
 @section('script')

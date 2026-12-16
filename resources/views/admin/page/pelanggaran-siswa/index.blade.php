@@ -149,60 +149,238 @@
 
         /* Polished Flatpickr Date Picker Theme */
         .flatpickr-calendar {
+            width: 312px !important;
+            background: #ffffff !important;
             border: 1px solid #e5e9f2 !important;
             border-radius: 14px !important;
             box-shadow: 0 16px 36px rgba(15, 23, 42, 0.14) !important;
-            padding: 8px !important;
+            padding: 12px !important;
             font-family: inherit !important;
+            box-sizing: border-box !important;
+            z-index: 1090 !important;
+        }
+
+        .flatpickr-calendar::before,
+        .flatpickr-calendar::after {
+            display: none !important;
         }
 
         .flatpickr-months {
-            padding: 4px 4px 8px;
+            background: transparent !important;
+            border-radius: 0 !important;
+            padding: 0 2px 10px !important;
+            margin-bottom: 8px !important;
+            border-bottom: 1px solid #f1f5f9 !important;
+            align-items: center !important;
+            position: relative !important;
+        }
+
+        .flatpickr-months .flatpickr-month {
+            background: transparent !important;
+            color: #1f2937 !important;
+            fill: #1f2937 !important;
+            height: 34px !important;
+            overflow: visible !important;
+        }
+
+        .flatpickr-months .flatpickr-prev-month,
+        .flatpickr-months .flatpickr-next-month {
+            position: absolute !important;
+            top: 1px !important;
+            width: 32px !important;
+            height: 32px !important;
+            padding: 0 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            border-radius: 8px !important;
+            color: #4b5563 !important;
+            fill: #4b5563 !important;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .flatpickr-months .flatpickr-prev-month {
+            left: 2px !important;
+        }
+
+        .flatpickr-months .flatpickr-next-month {
+            right: 2px !important;
+        }
+
+        .flatpickr-months .flatpickr-prev-month:hover,
+        .flatpickr-months .flatpickr-next-month:hover {
+            background: #eff6ff !important;
+            color: #2563eb !important;
+            fill: #2563eb !important;
+        }
+
+        .flatpickr-months .flatpickr-prev-month:hover svg,
+        .flatpickr-months .flatpickr-next-month:hover svg {
+            fill: #2563eb !important;
+        }
+
+        .flatpickr-months .flatpickr-prev-month svg,
+        .flatpickr-months .flatpickr-next-month svg {
+            width: 13px !important;
+            height: 13px !important;
         }
 
         .flatpickr-current-month {
             font-size: 14px !important;
             font-weight: 600 !important;
             color: #1f2937 !important;
+            padding: 0 !important;
+            height: 34px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 4px;
+            left: 12.5% !important;
+            width: 75% !important;
         }
 
-        .flatpickr-weekday {
+        .flatpickr-current-month .flatpickr-monthDropdown-months {
+            background: transparent !important;
+            color: #1f2937 !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            padding: 3px 6px !important;
+            border-radius: 6px !important;
+            margin: 0 !important;
+        }
+
+        .flatpickr-current-month .flatpickr-monthDropdown-months:hover {
+            background: #f1f5f9 !important;
+        }
+
+        .flatpickr-current-month input.cur-year {
+            color: #1f2937 !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            padding: 2px 4px !important;
+        }
+
+        .flatpickr-current-month .numInputWrapper {
+            width: 5.5ch !important;
+            border-radius: 6px !important;
+        }
+
+        .flatpickr-current-month .numInputWrapper:hover {
+            background: #f1f5f9 !important;
+        }
+
+        .flatpickr-innerContainer,
+        .flatpickr-rContainer,
+        .flatpickr-days,
+        .dayContainer {
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+        }
+
+        .flatpickr-weekdays {
+            background: transparent !important;
+            border-bottom: 0 !important;
+            height: 28px !important;
+            margin-bottom: 4px !important;
+        }
+
+        span.flatpickr-weekday {
+            background: transparent !important;
             color: #6b7280 !important;
             font-weight: 600 !important;
-            font-size: 12px !important;
+            font-size: 11.5px !important;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .dayContainer {
+            padding: 0 !important;
+            gap: 2px 0;
         }
 
         .flatpickr-day {
-            border-radius: 8px !important;
+            width: 14.2857143% !important;
+            max-width: 38px !important;
+            height: 36px !important;
+            line-height: 34px !important;
+            margin: 1px auto !important;
+            border-radius: 9px !important;
             color: #374151 !important;
             font-size: 13px !important;
             font-weight: 500 !important;
+            border: 1px solid transparent !important;
+            box-shadow: none !important;
+            transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
         }
 
-        .flatpickr-day:hover {
+        .flatpickr-day:hover,
+        .flatpickr-day:focus {
             background: #eff6ff !important;
             border-color: #bfdbfe !important;
             color: #2563eb !important;
         }
 
         .flatpickr-day.today {
-            border-color: #2563eb !important;
+            background: #f8fafc !important;
+            border: 1.5px solid #2563eb !important;
             color: #2563eb !important;
+            font-weight: 600 !important;
+            box-shadow: none !important;
+        }
+
+        .flatpickr-day.today:hover,
+        .flatpickr-day.today:focus {
+            background: #eff6ff !important;
+            border-color: #2563eb !important;
+            color: #1d4ed8 !important;
         }
 
         .flatpickr-day.selected,
         .flatpickr-day.startRange,
-        .flatpickr-day.endRange {
+        .flatpickr-day.endRange,
+        .flatpickr-day.selected:hover,
+        .flatpickr-day.startRange:hover,
+        .flatpickr-day.endRange:hover,
+        .flatpickr-day.selected.inRange,
+        .flatpickr-day.startRange.inRange,
+        .flatpickr-day.endRange.inRange {
             background: #2563eb !important;
             border-color: #2563eb !important;
             color: #ffffff !important;
+            font-weight: 600 !important;
+            border-radius: 9px !important;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28) !important;
         }
 
-        .flatpickr-day.inRange {
-            background: #dbeafe !important;
-            border-color: #dbeafe !important;
+        .flatpickr-day.inRange,
+        .flatpickr-day.today.inRange,
+        .flatpickr-day.prevMonthDay.inRange,
+        .flatpickr-day.nextMonthDay.inRange {
+            background: #eff6ff !important;
+            border-color: #eff6ff !important;
             color: #1d4ed8 !important;
-            box-shadow: -4px 0 0 #dbeafe, 4px 0 0 #dbeafe !important;
+            border-radius: 6px !important;
+            box-shadow: none !important;
+        }
+
+        .flatpickr-day.prevMonthDay,
+        .flatpickr-day.nextMonthDay {
+            color: #cbd5e1 !important;
+        }
+
+        .flatpickr-day.prevMonthDay:hover,
+        .flatpickr-day.nextMonthDay:hover {
+            background: #f8fafc !important;
+            border-color: #e2e8f0 !important;
+            color: #64748b !important;
+        }
+
+        .flatpickr-day.flatpickr-disabled,
+        .flatpickr-day.flatpickr-disabled:hover {
+            color: #e2e8f0 !important;
+            background: transparent !important;
+            border-color: transparent !important;
         }
 
         .ps-modal-date-wrap {
@@ -734,48 +912,6 @@
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
         }
 
-        .ps-kat-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-        }
-
-        .ps-kat-pill {
-            height: 44px;
-            border: 1px solid #d1d5db;
-            border-radius: 9px;
-            background: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            font-size: 13.5px;
-            font-weight: 500;
-            color: #6b7280;
-            user-select: none;
-        }
-
-        .ps-kat-pill.active-ringan {
-            background: #eff6ff;
-            border-color: #2563eb;
-            color: #2563eb;
-            font-weight: 600;
-        }
-
-        .ps-kat-pill.active-sedang {
-            background: #fffbeb;
-            border-color: #f59e0b;
-            color: #b45309;
-            font-weight: 600;
-        }
-
-        .ps-kat-pill.active-berat {
-            background: #fef2f2;
-            border-color: #ef4444;
-            color: #dc2626;
-            font-weight: 600;
-        }
-
         .ps-modal .modal-footer {
             background: #f9fafb;
             border-top: 1px solid #e5e9f2;
@@ -1089,58 +1225,8 @@
         }
 
         @media (max-width: 576px) {
-            .ps-table-box {
-                border: 0;
-                overflow-x: visible;
-            }
-
-            .ps-table thead {
-                display: none;
-            }
-
-            .ps-table,
-            .ps-table tbody,
-            .ps-table tr,
-            .ps-table td {
-                display: block;
-                width: 100%;
-            }
-
-            .ps-table tbody tr.ps-data-row {
-                border: 1px solid #e5e9f2;
-                border-radius: 10px;
-                margin-bottom: 12px;
-                padding: 12px 14px;
-                background: #ffffff !important;
-            }
-
-            .ps-table tbody tr.ps-data-row td {
-                padding: 6px 0;
-                border: 0;
-                text-align: left !important;
-                display: flex;
-                justify-content: space-between;
-                align-items: flex-start;
-                gap: 12px;
-            }
-
-            .ps-table tbody tr.ps-data-row td::before {
-                content: attr(data-label);
-                font-weight: 600;
-                color: #6b7280;
-                font-size: 12px;
-                flex-shrink: 0;
-                min-width: 96px;
-                padding-top: 2px;
-            }
-
-            .ps-table tbody tr.ps-data-row td > * {
-                text-align: right;
-            }
-
-            .ps-badge-selesai,
-            .ps-badge-tanggungan {
-                min-width: 0;
+            .ps-table {
+                min-width: 760px;
             }
 
             .ps-modal .modal-header,
@@ -1211,7 +1297,7 @@
                 <form action="{{ route('administrator.pelanggaran-siswa.index') }}" method="GET" class="ps-filter-bar" id="ps-filter-form">
                     <div class="ps-search-group">
                         <input type="text" class="form-control" name="search" value="{{ request('search') }}"
-                            placeholder="Cari nama / pelanggaran...">
+                            placeholder="Cari nama siswa...">
                         <button type="submit" class="ps-search-btn" aria-label="Cari">
                             <i class="ri-search-line"></i>
                         </button>
@@ -1488,15 +1574,6 @@
                             @enderror
                         </div>
 
-                        <div class="mb-3">
-                            <label class="ps-label">Kategori Pelanggaran <span class="text-danger">*</span></label>
-                            <div class="ps-kat-grid">
-                                <div class="ps-kat-pill" data-pill="Ringan">Ringan</div>
-                                <div class="ps-kat-pill" data-pill="Sedang">Sedang</div>
-                                <div class="ps-kat-pill" data-pill="Berat">Berat</div>
-                            </div>
-                        </div>
-
                         <div class="row g-3 mb-3">
                             <div class="col-sm-6">
                                 <label for="tanggal_pelanggaran" class="ps-label">Tanggal Pelanggaran <span class="text-danger">*</span></label>
@@ -1547,20 +1624,11 @@
 
     {{-- Modal Import Data Pelanggaran (Figma 3-step: Upload, File Terpilih, Selesai & Detail — pure FE) --}}
     @php
-        $rawSuccess = (string) session('success', '');
-        $hasImportResult = str_starts_with($rawSuccess, 'Import selesai:');
-        $impSuccess = 0;
-        $impErrors  = [];
-        if ($hasImportResult) {
-            if (preg_match('/Import selesai:\s*(\d+)/', $rawSuccess, $mOk)) {
-                $impSuccess = (int) $mOk[1];
-            }
-            if (preg_match('/Gagal:\s*(.+)$/', $rawSuccess, $mErr)) {
-                $impErrors = array_values(array_filter(array_map('trim', explode(';', $mErr[1]))));
-            }
-        }
-        $impSkipped = count($impErrors);
-        $impTotal   = $impSuccess + $impSkipped;
+        $hasImportResult = session()->has('import_total');
+        $impTotal   = (int) session('import_total', 0);
+        $impSuccess = (int) session('import_success', 0);
+        $impSkipped = (int) session('import_fail', 0);
+        $impErrors  = (array) session('import_errors', []);
     @endphp
     <div class="modal fade ps-modal" id="modal-import" tabindex="-1" aria-labelledby="modalImportTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" style="max-width: 650px;">
@@ -1940,9 +2008,7 @@
                                     </div>
                                     <div class="col-md-2 col-sm-6">
                                         <div class="ps-meta-label">Tanggal</div>
-                                        <input type="date" name="tanggal_pelanggaran" id="ed-tanggal"
-                                            class="form-control form-control-sm @error('tanggal_pelanggaran') is-invalid @enderror"
-                                            value="{{ old('tanggal_pelanggaran') }}" required>
+                                        <div class="ps-meta-value" id="ed-tanggal">-</div>
                                     </div>
                                     <div class="col-md-2 col-sm-4">
                                         <div class="ps-meta-label">Divisi</div>
@@ -2006,14 +2072,6 @@
                                 </div>
 
                                 <div class="row g-3 mb-3">
-                                    <div class="col-md-8">
-                                        <label class="ps-label">Kategori Pelanggaran <span class="text-danger">*</span></label>
-                                        <div class="ps-kat-grid">
-                                            <div class="ps-kat-pill" data-edit-pill="Ringan"><span class="ps-dot ps-dot-ringan"></span> Ringan</div>
-                                            <div class="ps-kat-pill" data-edit-pill="Sedang"><span class="ps-dot ps-dot-sedang"></span> Sedang</div>
-                                            <div class="ps-kat-pill" data-edit-pill="Berat"><span class="ps-dot ps-dot-berat"></span> Berat</div>
-                                        </div>
-                                    </div>
                                     <div class="col-md-4">
                                         <label for="ed-bobot-poin" class="ps-label">Bobot Poin <span class="text-danger">*</span></label>
                                         <div class="ps-poin-wrap">
@@ -2079,10 +2137,10 @@
                             </div>
                         </div>
 
-                        {{-- 4. Status & Tindak Lanjut (Aksi Admin) --}}
+                        {{-- 4. Status & Tindak Lanjut --}}
                         <div class="ps-detail-section">
                             <div class="ps-detail-section-head">
-                                <h6 class="ps-detail-section-title">Status &amp; Tindak Lanjut (Aksi Admin)</h6>
+                                <h6 class="ps-detail-section-title">Status &amp; Tindak Lanjut</h6>
                                 <span class="ps-badge ps-badge-tanggungan" id="ed-status-badge" style="min-width: 0; height: 28px;">-</span>
                             </div>
                             <div class="ps-detail-section-body">
@@ -2129,6 +2187,7 @@
     </div>
 
     @include('admin.components.delete-modal-component')
+    @include('admin.components.custom-select-component')
 @endsection
 
 @section('script')
@@ -2144,19 +2203,6 @@
             const kategoriSelect = document.getElementById('kategori_pelanggaran_id');
             let createDatePicker = null;
 
-            function syncKategoriPills() {
-                const selectedOpt = kategoriSelect.options[kategoriSelect.selectedIndex];
-                const kat = selectedOpt ? (selectedOpt.dataset.kategori || '') : '';
-                document.querySelectorAll('[data-pill]').forEach(function (pill) {
-                    pill.classList.remove('active-ringan', 'active-sedang', 'active-berat');
-                    if (pill.dataset.pill === kat) {
-                        pill.classList.add('active-' + kat.toLowerCase());
-                    }
-                });
-            }
-
-            kategoriSelect.addEventListener('change', syncKategoriPills);
-
             function openCreateModal() {
                 form.action = storeUrl;
                 document.getElementById('student_id').value = '';
@@ -2169,7 +2215,6 @@
                 }
                 document.getElementById('status').value = 'Masih Tanggungan';
                 document.getElementById('detail_durasi').value = '';
-                syncKategoriPills();
                 modal.show();
             }
 
@@ -2221,13 +2266,6 @@
                 badge.textContent = (kat || '-') + ' • ' + poin + ' Poin';
                 badge.classList.remove('ps-badge-ringan', 'ps-badge-sedang', 'ps-badge-berat');
                 badge.classList.add(kat === 'Ringan' ? 'ps-badge-ringan' : (kat === 'Sedang' ? 'ps-badge-sedang' : 'ps-badge-berat'));
-
-                document.querySelectorAll('[data-edit-pill]').forEach(function (pill) {
-                    pill.classList.remove('active-ringan', 'active-sedang', 'active-berat');
-                    if (pill.dataset.editPill === kat) {
-                        pill.classList.add('active-' + kat.toLowerCase());
-                    }
-                });
             }
 
             function syncEditStatusBadge() {
@@ -2302,7 +2340,7 @@
                 document.getElementById('edit-student-id').value = d.student_id || '';
 
                 document.getElementById('ed-nama').textContent = d.nama || '-';
-                document.getElementById('ed-tanggal').value = d.tanggal_iso || today;
+                document.getElementById('ed-tanggal').textContent = d.tanggal_fmt || '-';
                 document.getElementById('ed-divisi').textContent = d.divisi || '-';
                 document.getElementById('ed-tim').textContent = d.tim || '-';
                 document.getElementById('ed-status-magang').textContent = d.status_magang || '-';
@@ -2581,8 +2619,6 @@
                     }
                 }
             });
-
-            syncKategoriPills();
 
             @if ($errors->has('file'))
                 bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-import')).show();
