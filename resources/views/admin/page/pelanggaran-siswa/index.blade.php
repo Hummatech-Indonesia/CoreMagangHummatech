@@ -590,12 +590,118 @@
 
         .ps-detail-section-head {
             padding: 12px 16px;
+            background: #fafbfd;
             border-bottom: 1px solid #eef1f6;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
+        }
+
+        .ps-input-readonly {
+            background: #f8fafc !important;
+            border-color: #e5e9f2 !important;
+            color: #475569 !important;
+            cursor: default;
+        }
+
+        .ps-input-readonly:focus {
+            border-color: #e5e9f2 !important;
+            box-shadow: none !important;
+        }
+
+        .ps-file-picker {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 10px;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .ps-file-picker:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .ps-file-picker-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .ps-file-picker-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: #ffffff;
+            border: 1px solid #e5e9f2;
+            color: #2563eb;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .ps-file-picker-name {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #1f2937;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ps-file-picker-hint {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 1px;
+        }
+
+        .ps-file-picker-btn {
+            height: 32px;
+            padding: 0 12px;
+            border-radius: 8px;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            color: #374151;
+            font-size: 12.5px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .ps-file-picker:hover .ps-file-picker-btn {
+            border-color: #93c5fd;
+            color: #2563eb;
+        }
+
+        .ps-file-clear-btn {
+            height: 32px;
+            width: 32px;
+            border-radius: 8px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .ps-file-clear-btn:hover {
+            background: #fee2e2;
+            color: #b91c1c;
         }
 
         .ps-detail-section-title {
@@ -2006,7 +2112,7 @@
                                 <h6 class="ps-detail-section-title">Informasi Peserta &amp; Magang</h6>
                             </div>
                             <div class="ps-detail-section-body">
-                                <div class="row g-3 align-items-center">
+                                <div class="row g-3 align-items-start">
                                     <div class="col-md-4 col-sm-6">
                                         <div class="ps-meta-label">Nama Peserta</div>
                                         <div class="ps-meta-value" id="ed-nama">-</div>
@@ -2038,7 +2144,7 @@
                             <div class="ps-detail-section-head">
                                 <h6 class="ps-detail-section-title">Informasi &amp; Pengaturan Pelanggaran</h6>
                                 <div class="d-flex flex-wrap align-items-center gap-2">
-                                    <span class="badge rounded-pill fw-medium" style="background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; padding: 6px 10px;">
+                                    <span class="badge rounded-pill fw-medium" style="background: #ffffff; color: #475569; border: 1px solid #e2e8f0; padding: 6px 10px;">
                                         <i class="ri-edit-line me-1"></i>Dapat Diubah Admin
                                     </span>
                                     <span class="ps-badge ps-badge-ringan" id="ed-kat-poin" style="min-width: 0; height: 28px;">-</span>
@@ -2046,7 +2152,7 @@
                             </div>
                             <div class="ps-detail-section-body">
                                 <div class="row g-3 mb-3">
-                                    <div class="col-md-7">
+                                    <div class="col-md-5">
                                         <label for="ed-kategori-id" class="ps-label">Jenis Pelanggaran <span class="text-danger">*</span></label>
                                         <select name="kategori_pelanggaran_id" id="ed-kategori-id"
                                             class="form-select ps-input @error('kategori_pelanggaran_id') is-invalid @enderror" required>
@@ -2065,7 +2171,7 @@
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>
-                                    <div class="col-md-5">
+                                    <div class="col-md-4">
                                         <label for="ed-pelapor" class="ps-label">Dilaporkan oleh <span class="text-danger">*</span></label>
                                         <input type="text" name="dilaporkan_oleh" id="ed-pelapor"
                                             class="form-control ps-input @error('dilaporkan_oleh') is-invalid @enderror"
@@ -2074,13 +2180,10 @@
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>
-                                </div>
-
-                                <div class="row g-3 mb-3">
-                                    <div class="col-md-4">
-                                        <label for="ed-bobot-poin" class="ps-label">Bobot Poin <span class="text-danger">*</span></label>
+                                    <div class="col-md-3">
+                                        <label for="ed-bobot-poin" class="ps-label">Bobot Poin</label>
                                         <div class="ps-poin-wrap">
-                                            <input type="text" id="ed-bobot-poin" class="form-control ps-input bg-light" value="0" readonly>
+                                            <input type="text" id="ed-bobot-poin" class="form-control ps-input ps-input-readonly" value="0" readonly>
                                             <span class="ps-poin-suffix">Poin</span>
                                         </div>
                                     </div>
@@ -2088,9 +2191,9 @@
 
                                 <div class="mb-3">
                                     <label for="ed-durasi" class="ps-label">Detail / Durasi Pelanggaran</label>
-                                    <textarea name="detail_durasi" id="ed-durasi" rows="2"
+                                    <textarea name="detail_durasi" id="ed-durasi" rows="3"
                                         class="form-control ps-textarea @error('detail_durasi') is-invalid @enderror"
-                                        placeholder="Detail atau durasi pelanggaran...">{{ old('detail_durasi') }}</textarea>
+                                        placeholder="Tuliskan detail atau durasi pelanggaran...">{{ old('detail_durasi') }}</textarea>
                                     @error('detail_durasi')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
@@ -2098,7 +2201,7 @@
 
                                 <div>
                                     <label for="ed-bukti-file" class="ps-label">Bukti Lampiran</label>
-                                    <div id="ed-bukti-wrap" class="ps-bukti-card mb-2 d-none">
+                                    <div id="ed-bukti-wrap" class="ps-bukti-card mb-3 d-none">
                                         <div class="ps-bukti-preview" id="ed-bukti-preview"></div>
                                         <div class="ps-bukti-meta">
                                             <div class="fw-semibold text-dark small" id="ed-bukti-nama">-</div>
@@ -2109,11 +2212,29 @@
                                         </div>
                                     </div>
                                     <input type="file" name="bukti_file" id="ed-bukti-file"
-                                        class="form-control @error('bukti_file') is-invalid @enderror"
+                                        class="d-none @error('bukti_file') is-invalid @enderror"
                                         accept=".jpg,.jpeg,.png,.pdf">
-                                    <small class="text-muted">Opsional — unggah file baru (JPG, PNG, PDF maks. 5 MB) untuk mengganti lampiran.</small>
+                                    <div class="ps-file-picker" id="ed-bukti-picker" role="button" tabindex="0">
+                                        <div class="ps-file-picker-left">
+                                            <div class="ps-file-picker-icon">
+                                                <i class="ri-upload-cloud-2-line"></i>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <div class="ps-file-picker-name" id="ed-bukti-picker-name">Unggah lampiran bukti baru</div>
+                                                <div class="ps-file-picker-hint">Opsional &bull; Format JPG, PNG, atau PDF (maks. 5 MB)</div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="ps-file-picker-btn">
+                                                <i class="ri-folder-open-line"></i> Pilih File
+                                            </span>
+                                            <button type="button" class="ps-file-clear-btn d-none" id="ed-bukti-clear" title="Batalkan file terpilih">
+                                                <i class="ri-close-line"></i>
+                                            </button>
+                                        </div>
+                                    </div>
                                     @error('bukti_file')
-                                        <div class="invalid-feedback">{{ $message }}</div>
+                                        <div class="invalid-feedback d-block">{{ $message }}</div>
                                     @enderror
                                 </div>
                             </div>
@@ -2150,7 +2271,7 @@
                             </div>
                             <div class="ps-detail-section-body">
                                 <div class="row g-3 mb-3">
-                                    <div class="col-md-6">
+                                    <div class="col-md-5">
                                         <label for="ed-status" class="ps-label">Status Pelanggaran <span class="text-danger">*</span></label>
                                         <select name="status" id="ed-status"
                                             class="form-select ps-input @error('status') is-invalid @enderror" required>
@@ -2161,9 +2282,9 @@
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="col-md-7">
                                         <label for="ed-sanksi" class="ps-label">Sanksi / Tindak Lanjut (Master Kategori)</label>
-                                        <input type="text" id="ed-sanksi" class="form-control ps-input bg-light" value="-" readonly>
+                                        <input type="text" id="ed-sanksi" class="form-control ps-input ps-input-readonly" value="-" readonly>
                                     </div>
                                 </div>
 
@@ -2180,11 +2301,16 @@
                         </div>
                     </div>
 
-                    <div class="modal-footer">
-                        <button type="button" class="btn-ps-cancel" id="edit-detail-btn-cancel">Batal</button>
-                        <button type="submit" class="btn-ps-save">
-                            <i class="ri-check-line me-1"></i> Simpan Perubahan
-                        </button>
+                    <div class="modal-footer justify-content-between">
+                        <small class="text-muted d-none d-sm-inline">
+                            <i class="ri-information-line me-1"></i>Perubahan akan langsung memperbarui data pelanggaran siswa.
+                        </small>
+                        <div class="d-flex align-items-center gap-2 ms-auto">
+                            <button type="button" class="btn-ps-cancel" id="edit-detail-btn-cancel">Batal</button>
+                            <button type="submit" class="btn-ps-save">
+                                <i class="ri-check-line me-1"></i> Simpan Perubahan
+                            </button>
+                        </div>
                     </div>
                 </form>
             </div>
@@ -2246,10 +2372,52 @@
             let currentDetail = null;
             let detailOpenedAs = 'view';
 
+            const edBuktiFileInput = document.getElementById('ed-bukti-file');
+            const edBuktiPicker = document.getElementById('ed-bukti-picker');
+            const edBuktiPickerName = document.getElementById('ed-bukti-picker-name');
+            const edBuktiClearBtn = document.getElementById('ed-bukti-clear');
+
+            function resetEditBuktiPicker() {
+                edBuktiFileInput.value = '';
+                edBuktiPickerName.textContent = 'Unggah lampiran bukti baru';
+                edBuktiClearBtn.classList.add('d-none');
+            }
+
+            edBuktiPicker.addEventListener('click', function (e) {
+                if (e.target.closest('#ed-bukti-clear')) return;
+                edBuktiFileInput.click();
+            });
+
+            edBuktiPicker.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    edBuktiFileInput.click();
+                }
+            });
+
+            edBuktiFileInput.addEventListener('change', function () {
+                const file = edBuktiFileInput.files && edBuktiFileInput.files[0];
+                if (file) {
+                    edBuktiPickerName.textContent = file.name;
+                    edBuktiClearBtn.classList.remove('d-none');
+                } else {
+                    resetEditBuktiPicker();
+                }
+            });
+
+            edBuktiClearBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                resetEditBuktiPicker();
+            });
+
             function setDetailMode(mode) {
                 const isEdit = mode === 'edit';
                 detailTitleEl.textContent = isEdit ? 'Detail & Kelola Pelanggaran' : 'Detail Pelanggaran';
-                detailSubtitleEl.classList.toggle('d-none', isEdit);
+                detailSubtitleEl.textContent = isEdit
+                    ? 'Role Admin • Ubah jenis pelanggaran, bukti lampiran, status, dan catatan tindak lanjut.'
+                    : 'Role Admin • Ringkasan data pelanggaran peserta magang.';
+                detailSubtitleEl.classList.remove('d-none');
+                detailHeaderIcon.className = isEdit ? 'ri-edit-box-line fs-18' : 'ri-file-text-line fs-18';
 
                 viewActionsEl.classList.toggle('d-none', isEdit);
                 editActionsEl.classList.toggle('d-none', !isEdit);
@@ -2351,11 +2519,13 @@
                 document.getElementById('ed-status-magang').textContent = d.status_magang || '-';
 
                 edKategoriSelect.value = d.kategori_id || '';
+                edKategoriSelect.dispatchEvent(new Event('change'));
                 document.getElementById('ed-pelapor').value = d.dilaporkan_oleh || defaultReporter;
                 document.getElementById('ed-durasi').value = d.raw_detail || '';
                 edStatusSelect.value = d.status || 'Masih Tanggungan';
+                edStatusSelect.dispatchEvent(new Event('change'));
                 document.getElementById('ed-catatan').value = d.raw_catatan || '';
-                document.getElementById('ed-bukti-file').value = '';
+                resetEditBuktiPicker();
 
                 document.getElementById('ed-frek-jenis').textContent = d.frekuensi_jenis || '-';
                 document.getElementById('ed-frek-total').textContent = d.frekuensi_total || '-';
