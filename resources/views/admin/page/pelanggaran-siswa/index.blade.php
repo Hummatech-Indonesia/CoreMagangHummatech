@@ -1714,7 +1714,7 @@
                         </div>
 
                         <div class="mb-0">
-                            <label for="detail_durasi" class="ps-label">Catatan / Keterangan (Opsional)</label>
+                            <label for="detail_durasi" class="ps-label">Detail / Durasi Pelanggaran</label>
                             <textarea class="form-control ps-textarea @error('detail_durasi') is-invalid @enderror"
                                 id="detail_durasi" name="detail_durasi" rows="3"
                                 placeholder="Terlambat 20 menit tanpa konfirmasi sebelumnya kepada pembimbing lapangan.">{{ old('detail_durasi') }}</textarea>
