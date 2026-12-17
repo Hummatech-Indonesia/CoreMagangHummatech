@@ -38,7 +38,10 @@
                         </ul>
                     </div>
                 </div>
-                <div class="col-sm-auto ms-auto pt-4">
+                <div class="col-sm-auto ms-auto pt-4 d-flex gap-2 align-items-start">
+                    <button type="button" class="btn btn-primary mb-2" data-bs-toggle="modal" data-bs-target="#buatIzinModal">
+                        <i class="ri-add-line align-middle me-1"></i>Buat Izin
+                    </button>
                     <form action="/administrator/permission" class="d-flex flex-column flex-sm-row mb-2">
                         <div class="mb-2 me-sm-2">
                             <div class="search-box">
@@ -541,6 +544,83 @@
     </div>
 
     @include('admin.components.delete-modal-component')
+
+    <!-- Modal Buat Izin oleh Admin -->
+    <div class="modal fade" id="buatIzinModal" tabindex="-1" aria-labelledby="buatIzinModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form action="/administrator/permission/admin-store" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="buatIzinModalLabel">Buat Izin untuk Siswa</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        @if ($errors->adminCreate->any())
+                            <div class="alert alert-danger">
+                                <ul class="mb-0">
+                                    @foreach ($errors->adminCreate->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        <div class="mb-3">
+                            <label class="form-label">Siswa <span class="text-danger">*</span></label>
+                            <select name="student_id" id="select-student" class="form-select @error('student_id', 'adminCreate') is-invalid @enderror" required>
+                                <option value="">-- Pilih Siswa --</option>
+                                @foreach ($students as $student)
+                                    <option value="{{ $student->id }}" {{ old('student_id') == $student->id ? 'selected' : '' }}>
+                                        {{ $student->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Status <span class="text-danger">*</span></label>
+                            <select name="status" class="form-select @error('status', 'adminCreate') is-invalid @enderror" required>
+                                <option value="">-- Pilih Status --</option>
+                                <option value="izin" {{ old('status') == 'izin' ? 'selected' : '' }}>Izin</option>
+                                <option value="sakit" {{ old('status') == 'sakit' ? 'selected' : '' }}>Sakit</option>
+                            </select>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col">
+                                <label class="form-label">Dari Tanggal <span class="text-danger">*</span></label>
+                                <input type="date" name="start" class="form-control @error('start', 'adminCreate') is-invalid @enderror"
+                                    value="{{ old('start') }}" required>
+                            </div>
+                            <div class="col">
+                                <label class="form-label">Sampai Tanggal <span class="text-danger">*</span></label>
+                                <input type="date" name="end" class="form-control @error('end', 'adminCreate') is-invalid @enderror"
+                                    value="{{ old('end') }}" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Keterangan <span class="text-danger">*</span></label>
+                            <textarea name="description" rows="3"
+                                class="form-control @error('description', 'adminCreate') is-invalid @enderror"
+                                placeholder="Tulis keterangan izin..." required>{{ old('description') }}</textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Bukti <span class="text-muted">(opsional)</span></label>
+                            <input type="file" name="proof" accept="image/*"
+                                class="form-control @error('proof', 'adminCreate') is-invalid @enderror">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan & Setujui</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('script')
@@ -641,5 +721,17 @@
             $('#form-delete').attr('action', '/administrator/permission/delete/' + id);
             $('#modal-delete').modal('show');
         });
+
+        $('#select-student').select2({
+            placeholder: '-- Pilih Siswa --',
+            allowClear: true,
+            dropdownParent: $('#buatIzinModal'),
+            width: '100%',
+        });
+
+        @if (session('showAdminCreateModal') || $errors->adminCreate->any())
+            var buatIzinModal = new bootstrap.Modal(document.getElementById('buatIzinModal'));
+            buatIzinModal.show();
+        @endif
     </script>
 @endsection

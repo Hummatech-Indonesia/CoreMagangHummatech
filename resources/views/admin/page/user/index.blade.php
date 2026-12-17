@@ -3,132 +3,91 @@
     @dump(session('success'))
     @dump(session('error'))
 </div>
-@section('style')
-    <style>
-        @media (max-width: 767.98px) {
-            .card-body {
-                flex-direction: column !important;
-            }
-
-            .card-body .ms-2 {
-                margin-left: 0 !important;
-                margin-top: 1rem !important;
-            }
-
-            .card-body .w-100 {
-                justify-content: flex-end;
-                margin-top: 1rem !important;
-            }
-        }
-    </style>
-@endsection
 @section('content')
     <div class="card">
         <div class="card-body">
-            <div class="row g-2 align-items-center">
-                <div class="col-md-4">
-                    <div class="step-arrow-nav mb-4 pt-3 mx-3">
-                        <ul class="nav nav-pills custom-nav nav-justified" role="tablist">
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link active" id="steparrow-gen-info-tab" data-bs-toggle="pill"
-                                    data-bs-target="#steparrow-gen-info" type="button" role="tab"
-                                    aria-controls="steparrow-gen-info" aria-selected="true" data-position="0">
-                                    Semua
-                                </button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="steparrow-description-info-tab" data-bs-toggle="pill"
-                                    data-bs-target="#steparrow-description-info" type="button" role="tab"
-                                    aria-controls="steparrow-description-info" aria-selected="false" data-position="1"
-                                    tabindex="-1">
-                                    Siswa Offline
-                                </button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="pills-experience-tab" data-bs-toggle="pill"
-                                    data-bs-target="#pills-experience" type="button" role="tab"
-                                    aria-controls="pills-experience" aria-selected="false" data-position="2" tabindex="-1">
-                                    Siswa Online
-                                </button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="pills-experience-tab" data-bs-toggle="pill"
-                                    data-bs-target="#Alumni" type="button" role="tab" aria-controls="pills-experience"
-                                    aria-selected="false" data-position="2" tabindex="-1">
-                                    Alumni
-                                </button>
-                            </li>
-                        </ul>
+            {{-- Tab Navigation --}}
+            <ul class="nav nav-pills nav-justified mb-3" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="tab-all" data-bs-toggle="pill"
+                        data-bs-target="#steparrow-gen-info" type="button" role="tab" data-tab="all">
+                        Semua
+                        <span class="badge bg-secondary ms-1">{{ $students->total() }}</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-offline" data-bs-toggle="pill"
+                        data-bs-target="#steparrow-description-info" type="button" role="tab" data-tab="offline">
+                        Siswa Offline
+                        <span class="badge bg-secondary ms-1">{{ $studentOfflines->total() }}</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-online" data-bs-toggle="pill"
+                        data-bs-target="#pills-experience" type="button" role="tab" data-tab="online">
+                        Siswa Online
+                        <span class="badge bg-secondary ms-1">{{ $studentOnllines->total() }}</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-alumni" data-bs-toggle="pill"
+                        data-bs-target="#Alumni" type="button" role="tab" data-tab="alumni">
+                        Alumni
+                        <span class="badge bg-secondary ms-1">{{ $alumnis->count() }}</span>
+                    </button>
+                </li>
+            </ul>
+
+            {{-- Filter Row --}}
+            <form action="/administrator/menu-siswa" id="filter-form">
+                <input type="hidden" name="tab" id="tab-input" value="{{ request('tab', 'all') }}">
+                <div class="row g-2 align-items-end">
+                    <div class="col-12 col-sm-6 col-md-3">
+                        <label class="form-label text-muted small mb-1">Sekolah</label>
+                        <select name="school" id="schoolFilter" class="form-select">
+                            <option value="">Semua Sekolah</option>
+                            @forelse ($schoolOption as $school)
+                                <option value="{{ $school }}" {{ $request->school == $school ? 'selected' : '' }}>
+                                    {{ $school }}
+                                </option>
+                            @empty
+                            @endforelse
+                        </select>
+                    </div>
+                    <div class="col-6 col-sm-3 col-md-2">
+                        <label class="form-label text-muted small mb-1">Status</label>
+                        <select name="acepted" id="acceptedFilter" class="form-select">
+                            <option value="">Semua Status</option>
+                            <option value="1" {{ $request->acepted === '1' ? 'selected' : '' }}>Aktif</option>
+                            <option value="0" {{ $request->acepted === '0' ? 'selected' : '' }}>Tidak Aktif</option>
+                        </select>
+                    </div>
+                    <div class="col-6 col-sm-3 col-md-2">
+                        <label class="form-label text-muted small mb-1">Jenis Kelamin</label>
+                        <select name="gender" id="genderFilter" class="form-select">
+                            <option value="">Semua</option>
+                            @foreach ($gendersOption as $gender)
+                                <option value="{{ $gender }}" {{ request('gender') == $gender ? 'selected' : '' }}>
+                                    {{ $gender == 'male' ? 'Laki-laki' : ($gender == 'female' ? 'Perempuan' : ucfirst($gender)) }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-12 col-sm col-md">
+                        <label class="form-label text-muted small mb-1">Cari Siswa</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="searchMemberList" name="name"
+                                value="{{ request()->name }}" placeholder="Nama siswa...">
+                            <button class="btn btn-primary" type="submit">
+                                <i class="ri-search-line"></i>
+                            </button>
+                            <a href="/administrator/menu-siswa" class="btn btn-outline-secondary" title="Reset Filter">
+                                <i class="ri-refresh-line"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
-
-                <div class="col-md-8">
-                    <form action="/administrator/menu-siswa">
-                        <div class="row g-2 align-items-center justify-content-end">
-                            <div class="col-sm-5">
-                                <div class="list-grid-nav">
-                                    <select name="school" id="schoolFilter" style="width: 100%;">
-                                        <option {{ request()->school ? '' : 'selected' }}>Sekolah</option>
-                                        @forelse ($schoolOption as $school)
-                                            <option value="{{ $school }}"
-                                                {{ $request->school == $school ? 'selected' : '' }}>
-                                                {{ $school }}
-                                            </option>
-
-                                            {{-- <option value="{{ $school }}">{{ $school }}</option> --}}
-                                            {{-- <option value="{{ $school }}" {{ $request->school == $school ? 'selected' : '' }}>{{ $school }}</option> --}}
-                                        @empty
-                                            <option value="">Belum ada data</option>
-                                        @endforelse
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="col-sm-auto">
-                                <div class="list-grid-nav">
-                                    <select name="acepted" id="acceptedFilter">
-                                        <option value="" disabled selected>Status</option>
-                                        <option value="1" {{ $request->acepted == 1 ? 'selected' : '' }}>Aktif</option>
-                                        <option value="0" {{ $request->acepted == 0 ? 'selected' : '' }}>Tidak Aktif
-                                        </option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="col-sm-auto">
-                                <div class="list-grid-nav">
-
-                                    <select name="gender" id="genderFilter">
-                                        <option disabled selected>Jenis Kelamin</option>
-                                        @foreach ($gendersOption as $gender)
-                                            <option value="{{ $gender }}"
-                                                {{ request('gender') == $gender ? 'selected' : '' }}>
-                                                {{ $gender == 'male' ? 'Laki-laki' : ($gender == 'female' ? 'Perempuan' : ucfirst($gender)) }}
-                                            </option>
-                                        @endforeach
-                                    </select>
-
-
-                                </div>
-                            </div>
-
-                            <div class="col-sm-auto">
-                                <div class="search-box d-flex gap-1">
-                                    <input type="text" class="form-control me-2" id="searchMemberList" name="name"
-                                        value="{{ request()->name }}" placeholder="Cari Siswa...">
-                                    <i class="ri-search-line search-icon"></i>
-                                    <button class="btn btn-primary" type="submit">
-                                        Cari
-                                    </button>
-                                    <a href="/administrator/menu-siswa" class="btn btn-warning">
-                                        <i class="ri-restart-line"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
+            </form>
         </div>
     </div>
 
@@ -692,21 +651,30 @@
 @endsection
 
 @section('script')
-    {{-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
-        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script> --}}
-
     <script>
         $(document).ready(function() {
             $("#message").modal('show');
-            $('#schoolFilter').select2({
-                width: 'style'
+
+            // Restore active tab from query param
+            const activeTab = '{{ request('tab', 'all') }}';
+            const tabMap = {
+                'all': '#tab-all',
+                'offline': '#tab-offline',
+                'online': '#tab-online',
+                'alumni': '#tab-alumni',
+            };
+            if (tabMap[activeTab]) {
+                $(tabMap[activeTab]).tab('show');
+            }
+
+            // Track tab changes into hidden input
+            $('[data-bs-toggle="pill"]').on('shown.bs.tab', function() {
+                $('#tab-input').val($(this).data('tab'));
             });
-            $('#acceptedFilter').select2({
-                minimumResultsForSearch: -1
-            });
-            $('#genderFilter').select2({
-                minimumResultsForSearch: -1
+
+            // Auto-submit on dropdown filter change
+            $('#schoolFilter, #acceptedFilter, #genderFilter').on('change', function() {
+                $('#filter-form').submit();
             });
         });
     </script>
@@ -820,15 +788,4 @@
         }
     </script>
 
-    <script>
-        document.getElementById('schoolFilter').addEventListener('change', function() {
-            this.form.submit();
-        });
-        document.getElementById('acceptedFilter').addEventListener('change', function() {
-            this.form.submit();
-        });
-        document.getElementById('genderFilter').addEventListener('change', function() {
-            this.form.submit();
-        });
-    </script>
 @endsection

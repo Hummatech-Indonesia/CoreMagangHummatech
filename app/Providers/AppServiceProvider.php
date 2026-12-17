@@ -149,13 +149,19 @@ use App\Contracts\Repositories\AttendanceDetailRepository;
 use App\Contracts\Repositories\CourseAssignmentRepository;
 use App\Contracts\Repositories\StudentChallengeRepository;
 use App\Contracts\Interfaces\HummataskTeamMembersInterface;
+use App\Contracts\Interfaces\MajorInterface;
 use App\Contracts\Repositories\LimitPresentationRepository;
 use App\Contracts\Repositories\ProjectSubmissionRepository;
 use App\Contracts\Interfaces\StudentCoursePositionInterface;
 use App\Contracts\Repositories\TransactionHistoryRepository;
 use App\Contracts\Repositories\AppointmentOfMentorRepository;
 use App\Contracts\Repositories\HummataskTeamMembersRepository;
+use App\Contracts\Repositories\MajorRepository;
 use App\Contracts\Repositories\StudentCoursePositionRepository;
+use App\Contracts\Interfaces\KategoriPelanggaranInterface;
+use App\Contracts\Repositories\KategoriPelanggaranRepository;
+use App\Contracts\Interfaces\PelanggaranSiswaInterface;
+use App\Contracts\Repositories\PelanggaranSiswaRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -231,7 +237,10 @@ class AppServiceProvider extends ServiceProvider
         HummataskTeamMembersInterface::class => HummataskTeamMembersRepository::class,
         ProjectSubmissionInterface::class => ProjectSubmissionRepository::class,
         QueuePresentationInterface::class => QueuePresentationRepository::class,
-        ProjectRevisionInterface::class => ProjectRevisionRepository::class
+        ProjectRevisionInterface::class => ProjectRevisionRepository::class,
+        MajorInterface::class => MajorRepository::class,
+        KategoriPelanggaranInterface::class => KategoriPelanggaranRepository::class,
+        PelanggaranSiswaInterface::class => PelanggaranSiswaRepository::class,
     ];
 
     /**
