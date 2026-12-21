@@ -5,7 +5,7 @@ namespace App\Imports;
 use App\Models\KategoriPelanggaran;
 use App\Models\PelanggaranSiswa;
 use App\Models\Student;
-use Carbon\Carbon;
+use PhpOffice\PhpSpreadsheet\Shared\Date as ExcelDate;
 use Illuminate\Support\Collection;
 use Maatwebsite\Excel\Concerns\ToCollection;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
@@ -27,7 +27,8 @@ class PelanggaranSiswaImport implements ToCollection, WithHeadingRow
 
             $studentName    = trim($row['nama_siswa'] ?? '');
             $namaJenis      = trim($row['jenis_pelanggaran'] ?? '');
-            $tanggal        = trim($row['tanggal_pelanggaran'] ?? '');
+            $tanggalRaw     = $row['tanggal_pelanggaran'] ?? null;
+            $tanggal        = trim((string) $tanggalRaw);
             $dilaporkan     = trim($row['dilaporkan_oleh'] ?? '');
             $status         = trim($row['status'] ?? 'Masih Tanggungan');
             $detailDurasi   = trim($row['detail_durasi'] ?? '');
@@ -47,10 +48,9 @@ class PelanggaranSiswaImport implements ToCollection, WithHeadingRow
                 continue;
             }
 
-            try {
-                $date = Carbon::parse($tanggal)->format('Y-m-d');
-            } catch (\Exception $e) {
-                $this->errors[] = "Baris {$rowNum}: Format tanggal '{$tanggal}' tidak valid.";
+            $date = $this->parseTanggal($tanggalRaw);
+            if (!$date) {
+                $this->errors[] = "Baris {$rowNum}: Format tanggal '{$tanggal}' tidak valid. Gunakan format tanggal Excel atau contoh '15 Desember 2026'.";
                 continue;
             }
 
@@ -74,6 +74,45 @@ class PelanggaranSiswaImport implements ToCollection, WithHeadingRow
 
             $this->success++;
         }
+    }
+
+    private const BULAN = [
+        'januari' => 1, 'jan' => 1, 'februari' => 2, 'feb' => 2, 'maret' => 3, 'mar' => 3,
+        'april' => 4, 'apr' => 4, 'mei' => 5, 'juni' => 6, 'jun' => 6, 'juli' => 7, 'jul' => 7,
+        'agustus' => 8, 'agu' => 8, 'agt' => 8, 'agus' => 8, 'september' => 9, 'sep' => 9, 'sept' => 9,
+        'oktober' => 10, 'okt' => 10, 'november' => 11, 'nov' => 11, 'nopember' => 11,
+        'desember' => 12, 'des' => 12,
+    ];
+
+    /** Terima serial date Excel, "15 Desember 2026", "15/12/2026", atau "2026-12-15". Null jika tidak valid. */
+    private function parseTanggal($value): ?string
+    {
+        if ($value instanceof \DateTimeInterface) {
+            return $value->format('Y-m-d');
+        }
+
+        $value = trim((string) $value);
+        if ($value === '') return null;
+
+        if (is_numeric($value)) {
+            $serial = (float) $value;
+            return ($serial >= 1 && $serial < 2958466)
+                ? ExcelDate::excelToDateTimeObject($serial)->format('Y-m-d')
+                : null;
+        }
+
+        $v = mb_strtolower($value);
+        if (preg_match('/^(\d{4})-(\d{1,2})-(\d{1,2})/', $v, $m)) {
+            [$d, $mo, $y] = [(int) $m[3], (int) $m[2], (int) $m[1]];
+        } elseif (preg_match('/^(\d{1,2})[\s\/\-.,]+(\d{1,2})[\s\/\-.,]+(\d{4})$/', $v, $m)) {
+            [$d, $mo, $y] = [(int) $m[1], (int) $m[2], (int) $m[3]];
+        } elseif (preg_match('/^(\d{1,2})[\s\/\-.,]+([a-z]+)\.?[\s\/\-.,]+(\d{4})$/', $v, $m) && isset(self::BULAN[$m[2]])) {
+            [$d, $mo, $y] = [(int) $m[1], self::BULAN[$m[2]], (int) $m[3]];
+        } else {
+            return null;
+        }
+
+        return checkdate($mo, $d, $y) ? sprintf('%04d-%02d-%02d', $y, $mo, $d) : null;
     }
 
     private function generateKode(): string

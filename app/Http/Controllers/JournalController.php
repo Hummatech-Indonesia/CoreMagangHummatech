@@ -117,7 +117,8 @@ class JournalController extends Controller
             $this->journal->store($data);
             return redirect()->back()->with('success', 'Jurnal Berhasil Ditambahkan');
         } catch (\Throwable $th) {
-            return back()->with('error', 'Gagal Mengisi Jurnal, ' . $th->getMessage());
+            \Illuminate\Support\Facades\Log::error('Gagal mengisi jurnal: ' . $th->getMessage());
+            return back()->with('error', 'Gagal mengisi jurnal. Silakan coba lagi atau hubungi admin.');
         }
     }
 
