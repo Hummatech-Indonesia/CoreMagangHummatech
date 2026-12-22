@@ -156,7 +156,7 @@ class ApprovalService
         }
 
         // Data For Update Status Students
-        $data = ['status' => StudentStatusEnum::ACCEPTED->value];
+        $data = ['status' => StudentStatusEnum::ACCEPTED->value, 'acepted' => true];
 
         // Return the response
         return $data;
@@ -258,7 +258,7 @@ class ApprovalService
                 }
 
                 // Update status siswa
-                $student->update(['status' => StudentStatusEnum::ACCEPTED->value]);
+                $student->update(['status' => StudentStatusEnum::ACCEPTED->value, 'acepted' => true]);
             }
         }
     }

@@ -28,15 +28,14 @@ class AlumniCommand extends Command
      */
     public function handle()
     {
-        $dateNow = Carbon::now()->format('Y-m-d');
-        $students = Student::whereDate('finish_date', $dateNow)->get();
-
-        foreach ($students as $student) {
-            Student::findOrFail($student->id)->update([
+        // '<' today (not '='), so students missed by a skipped run are still caught.
+        Student::where('status', StudentStatusEnum::ACCEPTED->value)
+            ->whereDate('finish_date', '<', Carbon::today()->toDateString())
+            ->update([
                 'acepted' => false,
-                'status' => StudentStatusEnum::ALUMNUS->value
+                'status' => StudentStatusEnum::ALUMNUS->value,
             ]);
-        }
+
         $this->info('Update student to alumnus status successfully');
         return 0;
     }

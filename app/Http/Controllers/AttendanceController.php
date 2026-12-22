@@ -152,14 +152,20 @@ class AttendanceController extends Controller
             return back()->with('error', 'Tidak ada jam absen hari ini');
         }
 
+        $studentId = $request->student_id ?? auth()->user()->student?->id;
+
+        if (!$studentId) {
+            return back()->with('error', 'Data siswa tidak ditemukan');
+        }
+
         $existingAttendance = $this->attendance->checkAttendanceToday([
-            'student_id' => $request->student_id,
+            'student_id' => $studentId,
             'created_at' => now()->startOfDay(),
         ]);
 
         if (!$existingAttendance) {
             $existingAttendance = $this->attendance->store([
-                'student_id' => $request->student_id,
+                'student_id' => $studentId,
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
