@@ -392,7 +392,7 @@ class StudentRepository extends BaseRepository implements StudentInterface
         });
 
         $query->when($request->filled('gender'), function ($query) use ($request) {
-            $query->where('gender', 'LIKE', '%' . $request->gender . '%');
+            $query->where('gender', $request->gender);
         });
 
         $students = $query->paginate(12);
@@ -460,13 +460,13 @@ class StudentRepository extends BaseRepository implements StudentInterface
             ->when($request->school, function ($query) use ($request) {
                 $query->where('school', 'LIKE', '%' . $request->school . '%');
             })
-            ->when($request->acepted, function ($query) use ($request) {
+            ->when($request->filled('acepted'), function ($query) use ($request) {
                 $query->where('acepted', 'LIKE', '%' . $request->acepted . '%');
             })
             ->when($request->gender, function ($query) use ($request) {
-                $query->where('gender', 'LIKE', '%' . $request->gender . '%');
+                $query->where('gender', $request->gender);
             })
-            ->paginate(12);
+            ->paginate(12, ['*'], 'page_offline');
     }
 
     /**
@@ -485,13 +485,13 @@ class StudentRepository extends BaseRepository implements StudentInterface
             ->when($request->school, function ($query) use ($request) {
                 $query->where('school', 'LIKE', '%' . $request->school . '%');
             })
-            ->when($request->acepted, function ($query) use ($request) {
+            ->when($request->filled('acepted'), function ($query) use ($request) {
                 $query->where('acepted', 'LIKE', '%' . $request->acepted . '%');
             })
             ->when($request->gender, function ($query) use ($request) {
-                $query->where('gender', 'LIKE', '%' . $request->gender . '%');
+                $query->where('gender', $request->gender);
             })
-            ->paginate(12);
+            ->paginate(12, ['*'], 'page_online');
     }
 
     /**
@@ -666,7 +666,14 @@ class StudentRepository extends BaseRepository implements StudentInterface
 
     public function ListAlumni(Request $request): mixed
     {
-        return $this->model->query()->where('acepted', false)->where('status', StudentStatusEnum::ALUMNUS->value)->get();
+        return $this->model->query()
+            ->where('acepted', false)
+            ->where('status', StudentStatusEnum::ALUMNUS->value)
+            ->when($request->filled('name'), fn ($query) => $query->where('name', 'LIKE', '%' . $request->name . '%'))
+            ->when($request->filled('school'), fn ($query) => $query->where('school', 'LIKE', '%' . $request->school . '%'))
+            ->when($request->filled('acepted'), fn ($query) => $query->where('acepted', $request->acepted))
+            ->when($request->filled('gender'), fn ($query) => $query->where('gender', $request->gender))
+            ->get();
     }
 
     /**

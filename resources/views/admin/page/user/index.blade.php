@@ -185,7 +185,7 @@
                     </div>
                     <h5 class="mt-3 text-center">Tidak ada data</h5>
                 @endforelse
-                {{ $students->links() }}
+                {{ $students->withQueryString()->appends(['tab' => 'all'])->links() }}
             </div>
         </div>
         <div id="steparrow-description-info" class="tab-pane fade">
@@ -271,7 +271,7 @@
                     </div>
                     <h5 class="mt-3 text-center">Tidak ada data</h5>
                 @endforelse
-                {{ $studentOfflines->links() }}
+                {{ $studentOfflines->withQueryString()->appends(['tab' => 'offline'])->links() }}
             </div>
         </div>
         <div id="pills-experience" class="tab-pane fade">
@@ -357,7 +357,7 @@
                     </div>
                     <h5 class="mt-3 text-center">Tidak ada data</h5>
                 @endforelse
-                {{ $studentOnllines->links() }}
+                {{ $studentOnllines->withQueryString()->appends(['tab' => 'online'])->links() }}
             </div>
         </div>
         <div id="Alumni" class="tab-pane fade">
@@ -670,6 +670,11 @@
             // Track tab changes into hidden input
             $('[data-bs-toggle="pill"]').on('shown.bs.tab', function() {
                 $('#tab-input').val($(this).data('tab'));
+            });
+
+            // Searchable school dropdown (select2 is loaded by the admin layout)
+            $('#schoolFilter').select2({
+                width: '100%'
             });
 
             // Auto-submit on dropdown filter change
