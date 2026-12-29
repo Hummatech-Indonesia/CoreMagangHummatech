@@ -31,6 +31,7 @@ use App\Http\Controllers\{
     DataCOController,
     FaceController,
     InstitutionController,
+    MajorController,
     NotePicketController,
     PermissionController,
     ProductController,
@@ -61,8 +62,12 @@ use App\Http\Controllers\Admin\{
     RfidController,
     StudentRejectedController,
     StudentProgressPresentationController,
-    StudentProgressProjectController
+    StudentProgressProjectController,
+    SettingController,
+    KategoriPelanggaranController,
+    PelanggaranSiswaController as AdminPelanggaranSiswaController
 };
+use App\Http\Controllers\PelanggaranSiswaController;
 
 use App\Http\Controllers\StudentOfline\{
     PicketOfflineController,
@@ -116,6 +121,7 @@ Route::prefix('administrator')->name(RolesEnum::ADMIN->value)->middleware(['role
 
     # Journals
     Route::get('journal', [AdminJournalController::class, 'index']);
+    Route::get('journal/export/excel', [AdminJournalController::class, 'export_excel'])->name('.journal.export.excel');
 
     # Announcement
     Route::get('announcement', function () {
@@ -127,6 +133,9 @@ Route::prefix('administrator')->name(RolesEnum::ADMIN->value)->middleware(['role
 
     # Institutions
     Route::resource('institution', InstitutionController::class)->except(['show', 'create', 'edit']);
+
+    # Major
+    Route::resource('majors', MajorController::class)->except(['show', 'create', 'edit']);
 
     # Rule Attendance
     Route::post('attendance-rule/store', [AttendanceRuleController::class, 'store'])->name('.attendance-rule.store');
@@ -152,8 +161,31 @@ Route::prefix('administrator')->name(RolesEnum::ADMIN->value)->middleware(['role
         Route::get('export/excel', [AdminAbsentController::class, 'export_excel'])->name('export.excel');
     });
 
+    Route::prefix('setting')->name('.setting.')->group(function () {
+        Route::get('/', [SettingController::class, 'index'])->name('index');
+        Route::put('/', [SettingController::class, 'update'])->name('update');
+    });
+
+    Route::prefix('kategori-pelanggaran')->name('.kategori-pelanggaran.')->group(function () {
+        Route::get('/', [KategoriPelanggaranController::class, 'index'])->name('index');
+        Route::post('store', [KategoriPelanggaranController::class, 'store'])->name('store');
+        Route::put('{id}', [KategoriPelanggaranController::class, 'update'])->name('update');
+        Route::delete('{id}', [KategoriPelanggaranController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('pelanggaran-siswa')->name('.pelanggaran-siswa.')->group(function () {
+        Route::get('/', [AdminPelanggaranSiswaController::class, 'index'])->name('index');
+        Route::post('store', [AdminPelanggaranSiswaController::class, 'store'])->name('store');
+        Route::put('{id}', [AdminPelanggaranSiswaController::class, 'update'])->name('update');
+        Route::delete('{id}', [AdminPelanggaranSiswaController::class, 'destroy'])->name('destroy');
+        Route::get('import/template', [AdminPelanggaranSiswaController::class, 'importTemplate'])->name('import.template');
+        Route::post('import/upload', [AdminPelanggaranSiswaController::class, 'importUpload'])->name('import.upload');
+        Route::get('export', [AdminPelanggaranSiswaController::class, 'export'])->name('export');
+    });
+
     Route::prefix('permission')->name('.permission.')->group(function () {
         Route::get('/', [PermissionController::class, 'index']);
+        Route::post('admin-store', [PermissionController::class, 'adminStore'])->name('admin.store');
         Route::put('update/{permission}', [PermissionController::class, 'updateApproval'])->name('approval.izin');
         Route::put('update/reject/{permission}', [PermissionController::class, 'updateApprovalReject'])->name('approval.reject');
         Route::delete('delete/{permission}', [PermissionController::class, 'destroy'])->name('permission.delete');
@@ -171,6 +203,7 @@ Route::prefix('administrator')->name(RolesEnum::ADMIN->value)->middleware(['role
         Route::put('accept/{student}', [ApprovalController::class, 'accept'])->name('accept');
         Route::put('accept-multiple', [ApprovalController::class, 'acceptMultiple'])->name('acceptMultiple');
         Route::put('decline/{student}', [ApprovalController::class, 'decline'])->name('approval.decline');
+        Route::put('update/{student}', [ApprovalController::class, 'update'])->name('update');
         Route::delete('delete/{student}', [ApprovalController::class, 'destroy'])->name('approval.delete');
         Route::delete('delete-multiple', [ApprovalController::class, 'destroyMultiple'])->name('deleteMultiple');
     });
@@ -461,6 +494,7 @@ Route::prefix('siswa-online')->name(RolesEnum::ONLINE->value)->middleware(['role
 });
 
 # Jurnal
+Route::get('jurnal/export/excel', [JournalController::class, 'downloadExcel'])->name('journal.export.excel');
 Route::get('jurnal/export/pdf', [JournalController::class, 'DownloadPdf'])->name('journal.download');
 Route::get('absen/export/pdf', [AttendanceController::class, 'DownloadPdf'])->name('absen.download');
 
@@ -499,6 +533,12 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 
 Route::middleware('auth')->group(function () {
     Route::post('permission', [PermissionController::class, 'store'])->name('permission.store');
+
+    Route::prefix('pelanggaran-saya')->name('pelanggaran-saya.')->group(function () {
+        Route::get('summary', [PelanggaranSiswaController::class, 'summary'])->name('summary');
+        Route::get('/', [PelanggaranSiswaController::class, 'index'])->name('index');
+        Route::get('{id}', [PelanggaranSiswaController::class, 'show'])->name('show');
+    });
     Route::put('journal/{journal}', [JournalController::class, 'update'])->name('journal.update');
     Route::post('create/journal', [JournalController::class, 'store'])->name('journal.create');
     Route::prefix('letterhead')->name('letterhead.')->group(function () {

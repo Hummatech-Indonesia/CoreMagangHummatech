@@ -76,7 +76,7 @@ class JournalRepository extends BaseRepository implements JournalInterface
     public function store(array $data): mixed
     {
         $data['student_id'] = auth()->user()->student->id;
-        $data['status'] = StatusJournalEnum::FILLIN->value;
+        $data['status'] = $data['status'] ?? StatusJournalEnum::FILLIN->value;
         return $this->model->query()->create($data);
     }
 
@@ -141,7 +141,7 @@ class JournalRepository extends BaseRepository implements JournalInterface
     public function CountJournalFillin()
     {
         return $this->model->query()
-        ->where('status' , 'fillin')
+        ->whereIn('status', StatusJournalEnum::filled())
         ->where('student_id' , auth()->user()->student->id)
         ->count();
     }
@@ -157,7 +157,7 @@ class JournalRepository extends BaseRepository implements JournalInterface
     {
         return $this->model->query()
             ->where('student_id' , auth()->user()->student->id)
-            ->where('status', $status)
+            ->whereIn('status', $status === StatusJournalEnum::FILLIN->value ? StatusJournalEnum::filled() : [$status])
             ->whereYear('created_at', $year)
             ->whereMonth('created_at', $month)
             ->count();

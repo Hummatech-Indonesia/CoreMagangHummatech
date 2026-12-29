@@ -96,6 +96,15 @@
                         <span class="hide-menu">Absensi</span>
                     </a>
                 </li>
+                <li class="sidebar-item">
+                    <a class="sidebar-link {{ request()->routeIs('pelanggaran-saya.*') ? 'active' : '' }}"
+                        href="{{ route('pelanggaran-saya.index') }}" aria-expanded="false">
+                        <span>
+                            <i class="ti ti-alert-triangle"></i>
+                        </span>
+                        <span class="hide-menu">Pelanggaran Saya</span>
+                    </a>
+                </li>
                 {{--  <li class="sidebar-item">
                     <a class="sidebar-link" href="{{ url('/courses') }}" aria-expanded="false">
                         <span>

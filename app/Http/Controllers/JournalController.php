@@ -17,10 +17,13 @@ use App\Contracts\Interfaces\SignatureInterface;
 use App\Contracts\Interfaces\StudentInterface;
 use App\Models\DataAdmin;
 use App\Models\Letterhead;
+use App\Models\Setting;
 use App\Models\Signature;
 use App\Models\Student;
+use App\Exports\JournalExport;
 use Exception;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
 
 class JournalController extends Controller
 {
@@ -61,7 +64,10 @@ class JournalController extends Controller
         $year = request()->get('year', $years->first());
         $month = request()->get('month', $months->first());
 
-        return view('student_online_&_offline.journal.index', compact('journals', 'years', 'months', 'year', 'month'));
+        $journalStartTime = Setting::getValue('journal_start_time', '15:30');
+        $journalEndTime   = Setting::getValue('journal_end_time', '20:00');
+
+        return view('student_online_&_offline.journal.index', compact('journals', 'years', 'months', 'year', 'month', 'journalStartTime', 'journalEndTime'));
     }
 
 
@@ -86,23 +92,33 @@ class JournalController extends Controller
     {
         try {
             $currentDate = Carbon::now()->locale('id_ID')->setTimezone('Asia/Jakarta')->isoFormat('HH:mm:ss');
-            if ($currentDate < '16:00:00' || $currentDate > '23:59:00') {
-                return redirect()->back()->with('warning', 'Waktu pengumpulan adalah jam 4 sore sampai 12 malam');
-            } else {
-                $existingData = $this->journal->where('created_at', '>=', now()->startOfDay());
-                if ($existingData) {
-                    return redirect()->back()->with('warning', 'Anda Telah Mengisi Jurnal Hari ini.');
-                }
+            $startTime = Setting::getValue('journal_start_time', '15:30') . ':00';
+            $endTime   = Setting::getValue('journal_end_time', '20:00') . ':00';
 
-                if (now()->isWeekend()) {
-                    return redirect()->back()->with('warning', 'Hari ini adalah hari libur.');
-                }
-                $data = $this->service->store($request);
-                $this->journal->store($data);
-                return redirect()->back()->with('success', 'Jurnal Berhasil Ditambahkan');
+            if ($currentDate < $startTime) {
+                $start = substr($startTime, 0, 5);
+                $end   = substr($endTime, 0, 5);
+                return redirect()->back()->with('warning', "Jurnal hanya bisa diisi mulai jam {$start} WIB");
             }
+
+            if (now()->isWeekend()) {
+                return redirect()->back()->with('warning', 'Hari ini adalah hari libur.');
+            }
+
+            $existingData = $this->journal->where('created_at', '>=', now()->startOfDay());
+            if ($existingData) {
+                return redirect()->back()->with('warning', 'Anda Telah Mengisi Jurnal Hari ini.');
+            }
+
+            $data = $this->service->store($request);
+            if ($currentDate > $endTime) {
+                $data['status'] = \App\Enum\StatusJournalEnum::TERLAMBAT->value;
+            }
+            $this->journal->store($data);
+            return redirect()->back()->with('success', 'Jurnal Berhasil Ditambahkan');
         } catch (\Throwable $th) {
-            return back()->with('error', 'Gagal Mengisi Jurnal, ' . $th->getMessage());
+            \Illuminate\Support\Facades\Log::error('Gagal mengisi jurnal: ' . $th->getMessage());
+            return back()->with('error', 'Gagal mengisi jurnal. Silakan coba lagi atau hubungi admin.');
         }
     }
 
@@ -142,6 +158,14 @@ class JournalController extends Controller
         $this->service->delete($journal);
         $this->journal->delete($journal->id);
         return back()->with('success', 'Berhasi Menghapus Data');
+    }
+
+    public function downloadExcel()
+    {
+        $student = auth()->user()->student;
+        $fileName = 'jurnal-' . str($student->name)->slug() . '.xlsx';
+
+        return Excel::download(new JournalExport(studentId: $student->id), $fileName);
     }
 
     public function downloadPDF(Request $request)

@@ -85,7 +85,7 @@ class StudentRejectService
 
         $this->user->update($student->id, $dataUser);
         //Data For Update Status Students
-        $data = ['status' => StudentStatusEnum::ACCEPTED->value];
+        $data = ['status' => StudentStatusEnum::ACCEPTED->value, 'acepted' => true];
 
         return $data;
     }
