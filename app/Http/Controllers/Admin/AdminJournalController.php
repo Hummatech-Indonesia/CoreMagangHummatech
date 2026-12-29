@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use Carbon\Carbon;
 use App\Models\Journal;
+use App\Enum\StatusJournalEnum;
 use App\Exports\JournalExport;
 use Illuminate\Http\Request;
 use App\Services\JournalService;
@@ -29,10 +30,10 @@ class AdminJournalController extends Controller
         $adminJournalQuery = $this->adminJournal->search($request);
 
         $totalAll     = (clone $adminJournalQuery)->count();
-        $totalFillIn  = (clone $adminJournalQuery)->where('status', 'fillin')->count();
+        $totalFillIn  = (clone $adminJournalQuery)->whereIn('status', StatusJournalEnum::filled())->count();
 
         $adminJournalAll        = (clone $adminJournalQuery)->paginate(10, ['*'], 'all_page');
-        $adminJournalFillIn     = (clone $adminJournalQuery)->where('status', 'fillin')->paginate(10, ['*'], 'fillin_page');
+        $adminJournalFillIn     = (clone $adminJournalQuery)->whereIn('status', StatusJournalEnum::filled())->paginate(10, ['*'], 'fillin_page');
         $adminJournalNotFilling = $this->adminJournal->NotFillin($request);
 
         $isDefaultToday = !$request->filled('date_from') && !$request->filled('date_to');

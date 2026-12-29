@@ -2,6 +2,7 @@
 
 namespace App\Exports;
 
+use App\Enum\StatusJournalEnum;
 use App\Models\Journal;
 use Carbon\Carbon;
 use Maatwebsite\Excel\Concerns\Exportable;
@@ -54,7 +55,7 @@ class JournalExport implements FromCollection, WithHeadings, WithTitle, ShouldAu
                 $journal->student->name ?? '-',
                 $journal->student->school ?? '-',
                 Carbon::parse($journal->created_at)->locale('id')->isoFormat('dddd, D MMMM Y'),
-                $journal->status === 'fillin' ? 'Mengisi' : 'Tidak Mengisi',
+                StatusJournalEnum::from($journal->status)->label(),
                 $journal->description,
             ];
         });
@@ -91,6 +92,7 @@ class JournalExport implements FromCollection, WithHeadings, WithTitle, ShouldAu
             $status = $sheet->getCell('E' . $row)->getValue();
             $color  = match ($status) {
                 'Mengisi'       => 'd2f0e3',
+                'Terlambat'     => 'fff3cd',
                 'Tidak Mengisi' => 'fedbda',
                 default         => null,
             };

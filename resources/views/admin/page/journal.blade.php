@@ -196,13 +196,7 @@
                                                     <td>{{ \Carbon\Carbon::parse($journal->created_at)->locale('id')->isoFormat('dddd, D MMMM Y') }}
                                                     </td>
                                                     <td class="status">
-                                                        <?php
-                                                        if ($journal->status === 'fillin') {
-                                                            echo '<span class="badge bg-success-subtle text-success text-uppercase">MENGISI</span>';
-                                                        } else {
-                                                            echo '<span class="badge bg-danger-subtle text-danger text-uppercase">TIDAK MENGISI</span>';
-                                                        }
-                                                        ?>
+                                                        <span class="badge bg-{{ \App\Enum\StatusJournalEnum::from($journal->status)->color() }}-subtle text-{{ \App\Enum\StatusJournalEnum::from($journal->status)->color() }} text-uppercase">{{ \App\Enum\StatusJournalEnum::from($journal->status)->label() }}</span>
                                                     </td>
                                                     <td class="description">
                                                         {!! Str::limit($journal->description, 50) !!}
@@ -299,13 +293,7 @@
                                                     <td>{{ \Carbon\Carbon::parse($journal->created_at)->locale('id')->isoFormat('dddd, D MMMM Y') }}
                                                     </td>
                                                     <td class="status">
-                                                        <?php
-                                                        if ($journal->status === 'fillin') {
-                                                            echo '<span class="badge bg-success-subtle text-success text-uppercase">MENGISI</span>';
-                                                        } else {
-                                                            echo '<span class="badge bg-danger-subtle text-danger text-uppercase">TIDAK MENGISI</span>';
-                                                        }
-                                                        ?>
+                                                        <span class="badge bg-{{ \App\Enum\StatusJournalEnum::from($journal->status)->color() }}-subtle text-{{ \App\Enum\StatusJournalEnum::from($journal->status)->color() }} text-uppercase">{{ \App\Enum\StatusJournalEnum::from($journal->status)->label() }}</span>
                                                     </td>
                                                     <td class="description">
                                                         {!! Str::limit($journal->description, 50) !!}
@@ -386,13 +374,7 @@
                                                         <td>{{ \Carbon\Carbon::parse($journal->created_at)->locale('id')->isoFormat('dddd, D MMMM Y') }}
                                                         </td>
                                                         <td class="status">
-                                                            <?php
-                                                            if ($journal->status === 'fillin') {
-                                                                echo '<span class="badge bg-success-subtle text-success text-uppercase">MENGISI</span>';
-                                                            } else {
-                                                                echo '<span class="badge bg-danger-subtle text-danger text-uppercase">TIDAK MENGISI</span>';
-                                                            }
-                                                            ?>
+                                                            <span class="badge bg-{{ \App\Enum\StatusJournalEnum::from($journal->status)->color() }}-subtle text-{{ \App\Enum\StatusJournalEnum::from($journal->status)->color() }} text-uppercase">{{ \App\Enum\StatusJournalEnum::from($journal->status)->label() }}</span>
                                                         </td>
                                                         <td class="description">
                                                             {!! Str::limit($journal->description, 50) !!}

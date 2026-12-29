@@ -95,13 +95,7 @@
                                 </td>
                                 <td>
                                     <span class="badge fw-semibold bg-light-success text-success">
-                                        <?php
-                                        if ($journal->status === 'fillin') {
-                                            echo '<span class="text-success text-uppercase">MENGISI</span>';
-                                        } else {
-                                            echo '<span class="text-danger text-uppercase">TIDAK MENGISI</span>';
-                                        }
-                                        ?>
+                                        <span class="text-{{ \App\Enum\StatusJournalEnum::from($journal->status)->color() }} text-uppercase">{{ \App\Enum\StatusJournalEnum::from($journal->status)->label() }}</span>
                                     </span>
                                 </td>
                                 <td class="text-break">
@@ -189,13 +183,7 @@
                                 </td>
                                 <td>
                                     <span class="badge fw-semibold bg-light-success text-success">
-                                        <?php
-                                        if ($journal->status === 'fillin') {
-                                            echo '<span class="text-success text-uppercase">MENGISI</span>';
-                                        } else {
-                                            echo '<span class="text-danger text-uppercase">TIDAK MENGISI</span>';
-                                        }
-                                        ?>
+                                        <span class="text-{{ \App\Enum\StatusJournalEnum::from($journal->status)->color() }} text-uppercase">{{ \App\Enum\StatusJournalEnum::from($journal->status)->label() }}</span>
                                     </span>
                                 </td>
                                 <td class="text-break">

@@ -234,7 +234,7 @@
                                 </td>
                                 <td>
                                     <div class="d-flex gap-2">
-                                        @if ($journal->status == 'fillin')
+                                        @if (in_array($journal->status, \App\Enum\StatusJournalEnum::filled()))
                                             @if ($journal->created_at->isToday())
                                                 <button type="button" class="bg-transparent border-0 btn-edit"
                                                     data-id="{{ $journal->id }}" data-title="{{ $journal->title }}"
